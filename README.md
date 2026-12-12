@@ -25,6 +25,50 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## Run with Docker
+
+Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` to a local development
+password. Keep the same credentials in `DATABASE_URL`.
+
+```bash
+docker compose up --build -d
+docker compose logs -f api
+```
+
+Compose starts PostgreSQL on host port `5433` and the API on `http://localhost:3000`.
+The API container runs database migrations before starting. Check its health at
+`http://localhost:3000/health`.
+
+Stop the containers with `docker compose down`. The database and uploaded files
+remain in Docker volumes; `docker compose down -v` removes those volumes and
+their data.
+
+## Users, roles, and permissions
+
+After migrations, create the initial super administrator with:
+
+```bash
+npm run seed:super-admin
+```
+
+Login at `POST /auth/login`. Administrators manage accounts through `/users`,
+roles through `/roles`, and the route-based permission catalog through
+`/permissions`. Permissions are defined for protected HTTP routes in code;
+super administrators can assign those permissions to system or custom roles.
+Existing admin accounts are migrated to the `super_admin` or `field_manager`
+role without losing their account data.
+
+The default roles are:
+
+- `super_admin`: all administrative route permissions.
+- `field_manager`: read and create/update mission fields, needs, missionaries,
+  family records, and upload images; no verification, deletion, or finance access.
+- `verifier`: read administrative mission-field and need records, then verify
+  or reject them.
+- `finance_manager`: list donations and view reports.
+- `missionary` and `family_member`: account labels for linked profiles; no
+  private routes are currently assigned.
+
 ## Project setup
 
 ```bash
