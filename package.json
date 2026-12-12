@@ -1,8 +1,8 @@
 {
   "name": "miv-mission-api",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "miv mission app",
+  "author": "Godwin Madue",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
@@ -21,15 +21,16 @@
     "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js -d src/database/data-source.ts",
     "migration:generate": "npm run typeorm -- migration:generate",
     "migration:run": "npm run typeorm -- migration:run",
+    "migration:run:prod": "node ./node_modules/typeorm/cli.js -d dist/database/data-source.js migration:run",
     "migration:revert": "npm run typeorm -- migration:revert",
-    "seed:admin": "ts-node -r tsconfig-paths/register src/database/seeds/seed-admin.ts"
+    "seed:super-admin": "ts-node -r tsconfig-paths/register src/database/seeds/seed-admin.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.4",
     "@nestjs/core": "^11.0.1",
-    "@nestjs/jwt": "^12.0.4",
-    "@nestjs/passport": "^12.0.1",
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/passport": "^11.0.5",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/swagger": "^11.4.8",
     "@nestjs/throttler": "^6.7.1",
