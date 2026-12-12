@@ -35,7 +35,7 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:-miv}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-miv_mission}
       UPLOADS_DIR: uploads
     ports:
-      - "3000:3000"
+      - "4040:3000"
     depends_on:
       postgres:
         condition: service_healthy
