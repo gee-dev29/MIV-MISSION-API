@@ -20,6 +20,7 @@ import { PaymentsModule } from './payments/payments.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { ReportsModule } from './reports/reports.module';
 import { UploadsModule } from './uploads/uploads.module';
+import { NewsletterSubscriptionsModule } from './newsletter-subscriptions/newsletter-subscriptions.module';
 
 @Module({
   imports: [
@@ -46,6 +47,7 @@ import { UploadsModule } from './uploads/uploads.module';
     PaymentsModule,
     ReportsModule,
     UploadsModule,
+    NewsletterSubscriptionsModule,
   ],
   controllers: [AppController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
