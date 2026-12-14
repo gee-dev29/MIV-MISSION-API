@@ -2,6 +2,7 @@ import { Body, Controller, Post } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
+import { MissionarySignupDto } from './dto/missionary-signup.dto';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -11,5 +12,10 @@ export class AuthController {
   @Post('login')
   login(@Body() dto: LoginDto) {
     return this.authService.login(dto);
+  }
+
+  @Post('register/missionary')
+  registerMissionary(@Body() dto: MissionarySignupDto) {
+    return this.authService.registerMissionary(dto);
   }
 }
