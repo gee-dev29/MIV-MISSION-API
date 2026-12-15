@@ -55,19 +55,98 @@ Login at `POST /auth/login`. Administrators manage accounts through `/users`,
 roles through `/roles`, and the route-based permission catalog through
 `/permissions`. Permissions are defined for protected HTTP routes in code;
 super administrators can assign those permissions to system or custom roles.
-Existing admin accounts are migrated to the `super_admin` or `field_manager`
-role without losing their account data.
+Existing admin accounts are migrated to the Super administrator or Mission
+field manager role without losing their account data.
 
-The default roles are:
+### Password recovery
 
-- `super_admin`: all administrative route permissions.
-- `field_manager`: read and create/update mission fields, needs, missionaries,
-  family records, and upload images; no verification, deletion, or finance access.
-- `verifier`: read administrative mission-field and need records, then verify
+Use `POST /auth/forgot-password` with `{ "email": "user@example.com" }` to
+request a reset. The endpoint returns the same response whether or not the
+account exists. If it is active, the account receives a single-use link that
+expires after 30 minutes. Submit its token and a new password to
+`POST /auth/reset-password`:
+
+```json
+{ "token": "<token-from-email>", "newPassword": "NewStrongPass123!" }
+```
+
+Configure SMTP and the frontend reset page in `.env`: `SMTP_HOST`, `SMTP_PORT`,
+`SMTP_SECURE`, optional paired `SMTP_USER` and `SMTP_PASSWORD`, `MAIL_FROM`,
+and `PASSWORD_RESET_URL`. The token is stored as a hash and invalidated after
+use or when a newer reset is requested. Run `npm run migration:run` before
+starting the updated API.
+
+The same SMTP configuration delivers welcome emails for new user accounts,
+mission-field assignment notices to missionaries, mission-field verification
+decisions, and donation receipts or failure notices. Configure a reachable SMTP
+provider (Mailtrap Sandbox is suitable for testing). If a welcome email cannot
+be delivered, account creation still completes and the failure is logged.
+
+The default role names are:
+
+- `Super administrator`: all administrative route permissions except missionary-only
+  need submission.
+- `Mission field manager`: read and create/update mission fields; read/update needs,
+  missionaries, and family records; and upload images. Need creation is reserved
+  for missionaries; the role has no verification, deletion, or finance access.
+- `Verifier`: read administrative mission-field and need records, then verify
   or reject them.
-- `finance_manager`: list donations and view reports.
-- `missionary` and `family_member`: account labels for linked profiles; no
-  private routes are currently assigned.
+- `Finance manager`: list donations and view reports.
+- `Missionary` and `Family member`: account labels for linked profiles; no
+  private routes are assigned to family members. Missionaries can submit needs
+  only for their currently assigned mission field and add family records only
+  to their own profile; submitted needs require review.
+
+User creation and updates accept role names from `GET /roles`.
+
+### Missionary self-registration
+
+Missionaries can sign themselves up, but cannot choose or assign themselves to
+a mission field. An administrator must review the profile and assign a field.
+Until assigned, the missionary cannot submit needs. Register using
+`POST /missionaries` without a JWT, providing `fullName`, `email`, `password`,
+and optional `phone` and `bio`. This is the single missionary creation
+endpoint; it creates both the profile and login account. The response includes
+an access token and the new missionary profile ID. The profile is created
+without a mission-field assignment; a Super administrator assigns it through
+`PATCH /missionaries/:id/assign` with a mission field ID and an optional
+assignment date:
+
+```json
+{ "missionFieldId": "<mission-field-uuid>", "assignedAt": "2025-01-15" }
+```
+
+The endpoint records the assignment in missionary posting history. The general
+`PATCH /missionaries/:id` endpoint remains available for other missionary
+updates.
+Missionary login tokens also include the linked `missionaryId`; use that
+profile ID in requests that create family members.
+
+Mission-field, need, missionary, and missionary-family read endpoints require
+a logged-in user's JWT. For example, this includes
+`GET /mission-fields`, `GET /mission-fields/:id`,
+`GET /mission-fields/:id/missionary-history`,
+`GET /mission-fields/:missionFieldId/needs`,
+`GET /mission-field-needs/:id`, `GET /missionaries`, and
+`GET /missionaries/:missionaryId/family`.
+`POST /family-members` requires a JWT and the `family_members.create`
+permission. A Missionary can create family members only when the submitted
+`missionaryId` matches the linked profile ID in the signed token.
+
+## Mission-field newsletter subscriptions
+
+Supporters can subscribe to a verified mission field without creating an
+account. Submit `POST /newsletter-subscriptions` with an email address, a
+`missionFieldId`, and `"consent": true`. Use the returned `subscriptionId` with
+`DELETE /newsletter-subscriptions/:subscriptionId` to unsubscribe that email
+from that field. Each field subscription is managed separately, and submitting
+the same email and field again reactivates it.
+
+Administrators with the `newsletter_subscriptions.read` permission can retrieve
+active recipients using
+`GET /newsletter-subscriptions/mission-fields/:missionFieldId?page=1&limit=20`.
+The API stores and exposes the recipient list; newsletter email delivery still
+needs to be connected to an email provider.
 
 ## Project setup
 
