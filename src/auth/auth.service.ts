@@ -2,13 +2,17 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from '../users/users.service';
 import { LoginDto } from './dto/login.dto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import type { MissionarySignupDto } from './dto/missionary-signup.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
+import { PasswordResetService } from './password-reset.service';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
+    private readonly passwordResetService: PasswordResetService,
   ) {}
 
   async login(dto: LoginDto) {
@@ -20,23 +24,7 @@ export class AuthService {
 
     const accessToken = await this.jwtService.signAsync({
       sub: user.id,
-    });
-
-    return {
-      accessToken,
-      user: {
-        id: user.id,
-        email: user.email,
-        name: user.name,
-        roles: user.roles.map(({ name }) => ({ name })),
-      },
-    };
-  }
-
-  async registerMissionary(dto: MissionarySignupDto) {
-    const user = await this.usersService.registerMissionary(dto);
-    const accessToken = await this.jwtService.signAsync({
-      sub: user.id,
+      missionaryId: user.missionaryId,
     });
 
     return {
@@ -49,5 +37,37 @@ export class AuthService {
         missionaryId: user.missionaryId,
       },
     };
+  }
+
+  async registerMissionary(dto: MissionarySignupDto) {
+    const user = await this.usersService.registerMissionary(dto);
+    const accessToken = await this.jwtService.signAsync({
+      sub: user.id,
+      missionaryId: user.missionaryId,
+    });
+
+    return {
+      accessToken,
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        roles: user.roles.map(({ name }) => ({ name })),
+        missionaryId: user.missionaryId,
+      },
+    };
+  }
+
+  async forgotPassword(dto: ForgotPasswordDto) {
+    await this.passwordResetService.requestReset(dto.email);
+    return {
+      message:
+        'If an account exists for this email, password reset instructions will be sent.',
+    };
+  }
+
+  async resetPassword(dto: ResetPasswordDto) {
+    await this.passwordResetService.resetPassword(dto.token, dto.newPassword);
+    return { message: 'Password has been reset successfully.' };
   }
 }
