@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
@@ -6,6 +6,7 @@ import { UsersService } from '../../users/users.service';
 
 export interface JwtPayload {
   sub: string;
+  missionaryId?: string | null;
 }
 
 @Injectable()
@@ -22,6 +23,13 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: JwtPayload) {
-    return this.usersService.findForAuthentication(payload.sub);
+    const user = await this.usersService.findForAuthentication(payload.sub);
+    if (
+      payload.missionaryId !== undefined &&
+      payload.missionaryId !== user.missionaryId
+    ) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+    return user;
   }
 }
