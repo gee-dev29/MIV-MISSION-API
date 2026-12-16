@@ -8,5 +8,4 @@ export enum DonationStatus {
 export enum PaymentProviderName {
   STRIPE = 'stripe',
   PAYSTACK = 'paystack',
-  FLUTTERWAVE = 'flutterwave',
 }
