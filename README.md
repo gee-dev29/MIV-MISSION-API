@@ -81,6 +81,10 @@ mission-field assignment notices to missionaries, mission-field verification
 decisions, and donation receipts or failure notices. Configure a reachable SMTP
 provider (Mailtrap Sandbox is suitable for testing). If a welcome email cannot
 be delivered, account creation still completes and the failure is logged.
+Assignment notices include the mission-field details and the name, role, and
+email of the authenticated administrator who made the assignment. In production,
+use live SMTP credentials and a sender address verified by your mail provider;
+setting `NODE_ENV=production` does not switch Mailtrap Sandbox to live delivery.
 
 The default role names are:
 
@@ -122,6 +126,90 @@ updates.
 Missionary login tokens also include the linked `missionaryId`; use that
 profile ID in requests that create family members.
 
+## Donations with Stripe and Paystack
+
+Start checkout with the public `POST /donations` endpoint. The mission field
+must be verified, and an optional mission-field need must also be verified and
+belong to that field. Choose `stripe` or `paystack` in `provider`. The API
+returns a `reference`, `checkoutUrl`, and `status`; redirect the donor to
+`checkoutUrl` to complete payment:
+
+```json
+{
+  "donorName": "Jane Doe",
+  "donorEmail": "jane@example.com",
+  "amount": 25,
+  "currency": "USD",
+  "missionFieldId": "<verified-mission-field-uuid>",
+  "provider": "stripe"
+}
+```
+
+For Paystack, use a currency enabled on your Paystack account (for example
+`GHS`) and set `"provider": "paystack"`:
+
+```json
+{
+  "donorName": "Jane Doe",
+  "donorEmail": "jane@example.com",
+  "amount": 250,
+  "currency": "GHS",
+  "missionFieldId": "<verified-mission-field-uuid>",
+  "provider": "paystack"
+}
+```
+
+In either request, you may include `missionFieldNeedId` for a verified need
+belonging to that field. Amounts are supplied in major currency units; the API
+converts them to minor units for the provider. On success, the response looks
+like:
+
+```json
+{
+  "reference": "MIV-AB12CD34",
+  "checkoutUrl": "https://checkout-provider.example/...",
+  "status": "pending"
+}
+```
+
+Redirect the donor to `checkoutUrl`. After payment, check
+`GET /donations/:reference` for the status updated by the webhook. Configure
+`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYSTACK_SECRET_KEY`, and
+`FRONTEND_URL` in the API environment. Use test keys while testing and live keys
+in production. Keep secret keys out of source control.
+
+### Payment webhooks
+
+The public webhook endpoints are:
+
+- Stripe: `https://<your-public-api-domain>/payments/webhooks/stripe`
+- Paystack: `https://<your-public-api-domain>/payments/webhooks/paystack`
+
+There is no `/api` prefix in these URLs. They are also listed in Swagger at
+`/api/docs` under **payment-webhooks**. Configure HTTPS and make the API
+reachable from the payment provider. Do not register `localhost` as a
+dashboard webhook URL.
+
+In the Stripe Dashboard, open **Developers → Webhooks**, add a destination using
+the Stripe URL above, and subscribe to
+`checkout.session.completed`, `checkout.session.expired`,
+`checkout.session.async_payment_succeeded`, and
+`checkout.session.async_payment_failed`. Open the created endpoint, reveal its
+signing secret (`whsec_...`), set it as `STRIPE_WEBHOOK_SECRET`, and restart the
+API. For local development, run
+`stripe listen --forward-to localhost:3000/payments/webhooks/stripe` and use the
+`whsec_...` secret printed by Stripe CLI.
+
+In the Paystack Dashboard, configure the Paystack URL above as the webhook URL
+and enable the `charge.success` event. Set the Paystack API secret key as
+`PAYSTACK_SECRET_KEY`; Paystack signs webhooks with this key, so there is no
+separate Paystack webhook secret.
+
+Both webhook endpoints verify provider signatures using the raw request body.
+They update donation status and trigger the corresponding donor receipt or
+failure email. The donor-facing redirect is not the authoritative payment
+status; use the webhook-updated donation reference/status.
+
 Mission-field, need, missionary, and missionary-family read endpoints require
 a logged-in user's JWT. For example, this includes
 `GET /mission-fields`, `GET /mission-fields/:id`,
@@ -145,8 +233,26 @@ the same email and field again reactivates it.
 Administrators with the `newsletter_subscriptions.read` permission can retrieve
 active recipients using
 `GET /newsletter-subscriptions/mission-fields/:missionFieldId?page=1&limit=20`.
-The API stores and exposes the recipient list; newsletter email delivery still
-needs to be connected to an email provider.
+The Super administrator or the assigned missionary can publish a newsletter
+using `POST /missionaries/:missionaryId/newsletters`. The missionary must
+already be assigned to a mission field; the newsletter is linked to that
+missionary and field, then emailed separately to each active supporter
+subscription for that field. Use the missionary profile ID in the path:
+
+```json
+{
+  "title": "Hope Community Mission update",
+  "content": "We are grateful to share an update from the field.\n\nThis month..."
+}
+```
+
+The response includes the newsletter ID and recipient, sent, and failed email
+counts. Failed email attempts are logged and included in `failedCount`; they
+require follow-up and are not automatically retried. Run
+`npm run migration:run` to create/update the newsletter table and permission
+before using this endpoint. Configure live SMTP credentials for production; a
+Mailtrap Sandbox inbox captures messages instead of delivering them to
+supporters.
 
 ## Project setup
 
