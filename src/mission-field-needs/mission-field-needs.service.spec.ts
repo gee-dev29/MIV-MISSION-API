@@ -1,0 +1,105 @@
+import { ForbiddenException } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import { getRepositoryToken } from '@nestjs/typeorm';
+import { FindOneOptions } from 'typeorm';
+import { MissionaryPosting } from '../missionaries/entities/missionary-posting.entity';
+import { AuthenticatedUser } from '../users/users.service';
+import { MissionFieldNeedType } from './entities/mission-field-need.entity';
+import { MissionFieldNeed } from './entities/mission-field-need.entity';
+import { MissionFieldNeedsService } from './mission-field-needs.service';
+
+describe('MissionFieldNeedsService.create', () => {
+  let service: MissionFieldNeedsService;
+  let needsRepository: { create: jest.Mock; save: jest.Mock };
+  let postingsRepository: {
+    findOne: jest.Mock<
+      Promise<MissionaryPosting | null>,
+      [FindOneOptions<MissionaryPosting>]
+    >;
+  };
+
+  const dto = {
+    missionFieldId: 'field-1',
+    type: MissionFieldNeedType.WATER,
+    description: 'Build a clean water well',
+    targetAmount: 5000,
+  };
+  const missionaryUser: AuthenticatedUser = {
+    id: 'user-1',
+    email: 'missionary@example.com',
+    missionaryId: 'missionary-1',
+    permissions: ['mission_field_needs.create'],
+    roleNames: ['Missionary'],
+  };
+
+  beforeEach(async () => {
+    needsRepository = {
+      create: jest.fn((value: Partial<MissionFieldNeed>) => value),
+      save: jest.fn((value: Partial<MissionFieldNeed>) =>
+        Promise.resolve(value),
+      ),
+    };
+    postingsRepository = {
+      findOne: jest.fn<
+        Promise<MissionaryPosting | null>,
+        [FindOneOptions<MissionaryPosting>]
+      >(),
+    };
+
+    const moduleRef = await Test.createTestingModule({
+      providers: [
+        MissionFieldNeedsService,
+        {
+          provide: getRepositoryToken(MissionFieldNeed),
+          useValue: needsRepository,
+        },
+        {
+          provide: getRepositoryToken(MissionaryPosting),
+          useValue: postingsRepository,
+        },
+      ],
+    }).compile();
+
+    service = moduleRef.get(MissionFieldNeedsService);
+  });
+
+  it('allows an assigned missionary to submit a need for their active field', async () => {
+    postingsRepository.findOne.mockResolvedValue(
+      Object.assign(new MissionaryPosting(), { id: 'posting-1' }),
+    );
+
+    await service.create(dto, missionaryUser);
+
+    const postingFilter = postingsRepository.findOne.mock.calls[0]?.[0].where;
+    if (!postingFilter || Array.isArray(postingFilter)) {
+      throw new Error('Expected a single active posting filter');
+    }
+    expect(postingFilter.missionaryId).toBe(missionaryUser.missionaryId);
+    expect(postingFilter.missionFieldId).toBe(dto.missionFieldId);
+    expect(needsRepository.create).toHaveBeenCalledWith(dto);
+    expect(needsRepository.save).toHaveBeenCalled();
+  });
+
+  it('rejects users without the Missionary role or linked missionary profile', async () => {
+    const adminUser = {
+      ...missionaryUser,
+      missionaryId: null,
+      roleNames: ['Super administrator'],
+    };
+
+    await expect(service.create(dto, adminUser)).rejects.toBeInstanceOf(
+      ForbiddenException,
+    );
+    expect(postingsRepository.findOne).not.toHaveBeenCalled();
+    expect(needsRepository.create).not.toHaveBeenCalled();
+  });
+
+  it('rejects a missionary submitting a need outside their active assignment', async () => {
+    postingsRepository.findOne.mockResolvedValue(null);
+
+    await expect(service.create(dto, missionaryUser)).rejects.toBeInstanceOf(
+      ForbiddenException,
+    );
+    expect(needsRepository.create).not.toHaveBeenCalled();
+  });
+});
