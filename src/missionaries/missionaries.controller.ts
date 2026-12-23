@@ -1,0 +1,85 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
+import { Request } from 'express';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { AuthService } from '../auth/auth.service';
+import { MissionarySignupDto } from '../auth/dto/missionary-signup.dto';
+import { MissionariesService } from './missionaries.service';
+import { UpdateMissionaryDto } from './dto/update-missionary.dto';
+import { AssignMissionFieldDto } from './dto/assign-mission-field.dto';
+import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
+import { RequirePermissions } from '../common/decorators/permissions.decorator';
+import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
+import { PermissionsGuard } from '../common/guards/permissions.guard';
+import { PermissionCode } from '../common/permissions/permission-catalog';
+import { AuthenticatedUser } from '../users/users.service';
+
+@ApiTags('missionaries')
+@Controller('missionaries')
+export class MissionariesController {
+  constructor(
+    private readonly missionariesService: MissionariesService,
+    private readonly authService: AuthService,
+  ) {}
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Get()
+  findAll(@Query() query: PaginationQueryDto) {
+    return this.missionariesService.findAll(query);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.missionariesService.findOne(id);
+  }
+
+  @Post()
+  signup(@Body() dto: MissionarySignupDto) {
+    return this.authService.registerMissionary(dto);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
+  @Patch(':id')
+  @RequirePermissions(PermissionCode.MISSIONARIES_UPDATE)
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateMissionaryDto,
+    @Req() request: Request & { user: AuthenticatedUser },
+  ) {
+    return this.missionariesService.update(id, dto, request.user.id);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
+  @Patch(':id/assign')
+  @RequirePermissions(PermissionCode.MISSIONARIES_ASSIGN_FIELD)
+  assignMissionField(
+    @Param('id') id: string,
+    @Body() dto: AssignMissionFieldDto,
+    @Req() request: Request & { user: AuthenticatedUser },
+  ) {
+    return this.missionariesService.update(id, dto, request.user.id);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
+  @Delete(':id')
+  @RequirePermissions(PermissionCode.MISSIONARIES_DELETE)
+  remove(@Param('id') id: string) {
+    return this.missionariesService.remove(id);
+  }
+}
