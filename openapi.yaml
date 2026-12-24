@@ -1,0 +1,1649 @@
+openapi: 3.0.0
+paths:
+  /auth/login:
+    post:
+      description: POST /auth/login
+      operationId: login
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginDto'
+      responses:
+        '201':
+          description: ''
+      tags: &ref_0
+        - auth
+  /auth/forgot-password:
+    post:
+      description: POST /auth/forgot-password
+      operationId: forgotPassword
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordDto'
+      responses:
+        '202':
+          description: ''
+      tags: *ref_0
+  /auth/reset-password:
+    post:
+      description: POST /auth/reset-password
+      operationId: resetPassword
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordDto'
+      responses:
+        '201':
+          description: ''
+      tags: *ref_0
+  /users:
+    get:
+      description: GET /users
+      operationId: getUsers
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security: &ref_1
+        - bearer: []
+      tags: &ref_2
+        - users
+    post:
+      description: POST /users
+      operationId: createUser
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserDto'
+      responses:
+        '201':
+          description: ''
+      security: *ref_1
+      tags: *ref_2
+  /users/{id}:
+    patch:
+      description: PATCH /users/{id}
+      operationId: updateUser
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserDto'
+      responses:
+        '200':
+          description: ''
+      security: *ref_1
+      tags: *ref_2
+    delete:
+      description: DELETE /users/{id}
+      operationId: deactivateUser
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security: *ref_1
+      tags: *ref_2
+  /roles:
+    get:
+      description: GET /roles
+      operationId: getRoles
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security: &ref_3
+        - bearer: []
+      tags: &ref_4
+        - roles
+    post:
+      description: POST /roles
+      operationId: createRole
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRoleDto'
+      responses:
+        '201':
+          description: ''
+      security: *ref_3
+      tags: *ref_4
+  /roles/{id}:
+    patch:
+      description: PATCH /roles/{id}
+      operationId: updateRole
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRoleDto'
+      responses:
+        '200':
+          description: ''
+      security: *ref_3
+      tags: *ref_4
+    delete:
+      description: DELETE /roles/{id}
+      operationId: deleteRole
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security: *ref_3
+      tags: *ref_4
+  /roles/{id}/permissions:
+    patch:
+      description: PATCH /roles/{id}/permissions
+      operationId: assignRolePermissions
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignRolePermissionsDto'
+      responses:
+        '200':
+          description: ''
+      security: *ref_3
+      tags: *ref_4
+  /permissions:
+    get:
+      description: GET /permissions
+      operationId: getPermissions
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags:
+        - permissions
+  /mission-fields:
+    get:
+      description: GET /mission-fields
+      operationId: getMissionFields
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: limit
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: country
+          required: false
+          in: query
+          schema:
+            example: Ghana
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: &ref_5
+        - mission-fields
+    post:
+      description: POST /mission-fields
+      operationId: createMissionField
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMissionFieldDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_5
+  /mission-fields/{id}:
+    get:
+      description: GET /mission-fields/{id}
+      operationId: getMissionField
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_5
+    patch:
+      description: PATCH /mission-fields/{id}
+      operationId: updateMissionField
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMissionFieldDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_5
+    delete:
+      description: DELETE /mission-fields/{id}
+      operationId: deleteMissionField
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_5
+  /mission-fields/{id}/missionary-history:
+    get:
+      description: GET /mission-fields/{id}/missionary-history
+      operationId: getMissionFieldMissionaryHistory
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_5
+  /mission-fields/admin/all:
+    get:
+      description: GET /mission-fields/admin/all
+      operationId: getMissionFieldsAdmin
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: limit
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: country
+          required: false
+          in: query
+          schema:
+            example: Ghana
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_5
+  /mission-fields/admin/{id}:
+    get:
+      description: GET /mission-fields/admin/{id}
+      operationId: getMissionFieldAdmin
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_5
+  /mission-fields/{id}/verify:
+    patch:
+      description: PATCH /mission-fields/{id}/verify
+      operationId: verifyMissionField
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_5
+  /mission-fields/{missionFieldId}/needs:
+    get:
+      description: GET /mission-fields/{missionFieldId}/needs
+      operationId: getMissionFieldNeeds
+      parameters:
+        - name: missionFieldId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: &ref_6
+        - mission-field-needs
+  /mission-fields/{missionFieldId}/needs/admin:
+    get:
+      description: GET /mission-fields/{missionFieldId}/needs/admin
+      operationId: getMissionFieldNeedsAdmin
+      parameters:
+        - name: missionFieldId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_6
+  /mission-field-needs/{id}:
+    get:
+      description: GET /mission-field-needs/{id}
+      operationId: getMissionFieldNeed
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_6
+    patch:
+      description: PATCH /mission-field-needs/{id}
+      operationId: updateMissionFieldNeed
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMissionFieldNeedDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_6
+    delete:
+      description: DELETE /mission-field-needs/{id}
+      operationId: deleteMissionFieldNeed
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_6
+  /mission-field-needs:
+    post:
+      description: POST /mission-field-needs
+      operationId: createMissionFieldNeed
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMissionFieldNeedDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_6
+  /mission-field-needs/{id}/verify:
+    patch:
+      description: PATCH /mission-field-needs/{id}/verify
+      operationId: verifyMissionFieldNeed
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_6
+  /missionaries:
+    get:
+      description: GET /missionaries
+      operationId: getMissionaries
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: limit
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: &ref_7
+        - missionaries
+    post:
+      description: POST /missionaries
+      operationId: createMissionary
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MissionarySignupDto'
+      responses:
+        '201':
+          description: ''
+      tags: *ref_7
+  /missionaries/{id}:
+    get:
+      description: GET /missionaries/{id}
+      operationId: getMissionary
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_7
+    patch:
+      description: PATCH /missionaries/{id}
+      operationId: updateMissionary
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMissionaryDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_7
+    delete:
+      description: DELETE /missionaries/{id}
+      operationId: deleteMissionary
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_7
+  /missionaries/{id}/assign:
+    patch:
+      description: PATCH /missionaries/{id}/assign
+      operationId: assignMissionField
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignMissionFieldDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_7
+  /missionaries/{missionaryId}/family:
+    get:
+      description: GET /missionaries/{missionaryId}/family
+      operationId: getMissionaryFamily
+      parameters:
+        - name: missionaryId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: &ref_8
+        - family-members
+  /family-members:
+    post:
+      description: POST /family-members
+      operationId: createFamilyMember
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFamilyMemberDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_8
+  /family-members/{id}:
+    patch:
+      description: PATCH /family-members/{id}
+      operationId: updateFamilyMember
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFamilyMemberDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_8
+    delete:
+      description: DELETE /family-members/{id}
+      operationId: deleteFamilyMember
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_8
+  /donations:
+    post:
+      description: Create a donation and start checkout with Stripe or Paystack
+      operationId: createDonation
+      summary: Create a donation and start checkout with Stripe or Paystack
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDonationDto'
+      responses:
+        '201':
+          description: Returns the donation reference and provider checkout URL
+      tags: &ref_9
+        - donations
+    get:
+      description: GET /donations
+      operationId: getDonations
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: limit
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: missionFieldId
+          required: false
+          in: query
+          schema:
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+            type: string
+        - name: status
+          required: false
+          in: query
+          schema:
+            example: successful
+            type: string
+            enum:
+              - pending
+              - successful
+              - failed
+              - refunded
+        - name: from
+          required: false
+          in: query
+          schema:
+            format: date
+            example: '2025-01-01'
+            type: string
+        - name: to
+          required: false
+          in: query
+          schema:
+            format: date
+            example: '2025-12-31'
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_9
+  /donations/{reference}:
+    get:
+      description: GET /donations/{reference}
+      operationId: getDonation
+      parameters:
+        - name: reference
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags: *ref_9
+  /payments/webhooks/stripe:
+    post:
+      description: Configure this endpoint in Stripe with checkout.session.completed, checkout.session.expired, checkout.session.async_payment_succeeded, and checkout.session.async_payment_failed events.
+      operationId: handleStripeWebhook
+      summary: Receive Stripe payment events
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Webhook event accepted
+      tags: &ref_10
+        - payment-webhooks
+  /payments/webhooks/paystack:
+    post:
+      description: Configure this endpoint in Paystack for charge.success events.
+      operationId: handlePaystackWebhook
+      summary: Receive Paystack payment events
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Webhook event accepted
+      tags: *ref_10
+  /newsletter-subscriptions:
+    post:
+      description: POST /newsletter-subscriptions
+      operationId: subscribeNewsletter
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateNewsletterSubscriptionDto'
+      responses:
+        '201':
+          description: ''
+      tags: &ref_11
+        - newsletter-subscriptions
+  /newsletter-subscriptions/{subscriptionId}:
+    delete:
+      description: DELETE /newsletter-subscriptions/{subscriptionId}
+      operationId: unsubscribeNewsletter
+      parameters:
+        - name: subscriptionId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags: *ref_11
+  /newsletter-subscriptions/mission-fields/{missionFieldId}:
+    get:
+      description: GET /newsletter-subscriptions/mission-fields/{missionFieldId}
+      operationId: getNewsletterSubscribers
+      parameters:
+        - name: missionFieldId
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: limit
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_11
+  /missionaries/{missionaryId}/newsletters:
+    post:
+      description: Create a newsletter for a missionary’s assigned mission field
+      operationId: createMissionFieldNewsletter
+      summary: Create a newsletter for a missionary’s assigned mission field
+      parameters:
+        - name: missionaryId
+          required: true
+          in: path
+          description: Missionary profile UUID; the missionary must be assigned
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMissionFieldNewsletterDto'
+      responses:
+        '201':
+          description: Newsletter created and sent to active subscribers of the missionary’s assigned field
+      security:
+        - bearer: []
+      tags:
+        - mission-field-newsletters
+  /paid-subscriptions:
+    post:
+      description: Creates a recurring subscription to support a mission field or one of its needs. The supporter is sent to Stripe or Paystack to authorize the mandate; the provider then charges the agreed amount automatically every interval and pays it into the destination account.
+      operationId: createPaidSubscription
+      summary: Start a recurring monthly (or other interval) paid subscription
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaidSubscriptionDto'
+      responses:
+        '201':
+          description: ''
+      tags: &ref_12
+        - paid-subscriptions
+    get:
+      description: List paid subscriptions
+      operationId: getPaidSubscriptions
+      summary: List paid subscriptions
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: limit
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: missionFieldId
+          required: false
+          in: query
+          schema:
+            format: uuid
+            example: 123e4567-e89b-12d3-a456-426614174000
+            type: string
+        - name: status
+          required: false
+          in: query
+          schema:
+            example: active
+            type: string
+            enum:
+              - pending
+              - active
+              - past_due
+              - cancelled
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags: *ref_12
+  /paid-subscriptions/{reference}:
+    get:
+      description: Get a subscription by reference
+      operationId: getPaidSubscription
+      summary: Get a subscription by reference
+      parameters:
+        - name: reference
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags: *ref_12
+  /paid-subscriptions/{reference}/cancel:
+    post:
+      description: Cancel a recurring subscription
+      operationId: cancelPaidSubscription
+      summary: Cancel a recurring subscription
+      parameters:
+        - name: reference
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '201':
+          description: ''
+      tags: *ref_12
+  /reports/overview:
+    get:
+      description: GET /reports/overview
+      operationId: getReportOverview
+      parameters:
+        - name: from
+          required: false
+          in: query
+          schema:
+            format: date
+            example: '2025-01-01'
+            type: string
+        - name: to
+          required: false
+          in: query
+          schema:
+            format: date
+            example: '2025-12-31'
+            type: string
+      responses:
+        '200':
+          description: ''
+      security: &ref_13
+        - bearer: []
+      tags: &ref_14
+        - reports
+  /reports/mission-fields/{id}/summary:
+    get:
+      description: GET /reports/mission-fields/{id}/summary
+      operationId: getMissionFieldReportSummary
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security: *ref_13
+      tags: *ref_14
+  /reports/mission-fields/{id}/trends:
+    get:
+      description: GET /reports/mission-fields/{id}/trends
+      operationId: getMissionFieldReportTrends
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security: *ref_13
+      tags: *ref_14
+  /reports/mission-fields/{missionFieldId}/needs/{needId}:
+    get:
+      description: GET /reports/mission-fields/{missionFieldId}/needs/{needId}
+      operationId: getMissionFieldNeedAnalytics
+      parameters:
+        - name: missionFieldId
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: needId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security: *ref_13
+      tags: *ref_14
+  /uploads/image:
+    post:
+      description: POST /uploads/image
+      operationId: uploadImage
+      parameters: []
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      tags:
+        - uploads
+info:
+  title: MIV Mission API
+  description: 'API for Men Of Issachar Vision (M.I.V.) mission program: mission fields, missionaries, mission field needs, and donations.'
+  version: '1.0'
+  contact: {}
+tags: []
+servers: []
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    LoginDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: jane.doe@example.com
+        password:
+          type: string
+          example: StrongPass123!
+          minLength: 8
+          format: password
+      required:
+        - email
+        - password
+    ForgotPasswordDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: jane.doe@example.com
+          maxLength: 254
+      required:
+        - email
+    ResetPasswordDto:
+      type: object
+      properties:
+        token:
+          type: string
+          description: Single-use token from the reset email.
+        newPassword:
+          type: string
+          example: NewStrongPass123!
+          minLength: 8
+          maxLength: 72
+          format: password
+      required:
+        - token
+        - newPassword
+    CreateUserDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: jane.doe@example.com
+        password:
+          type: string
+          example: StrongPass123!
+          minLength: 8
+          format: password
+        name:
+          type: string
+          example: Jane Doe
+        roleNames:
+          example: &ref_15
+            - Mission field manager
+          description: Role names returned by GET /roles.
+          type: array
+          items:
+            type: string
+        missionaryId:
+          type: object
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+          description: Link this account to an existing missionary profile.
+        familyMemberId:
+          type: object
+          example: 123e4567-e89b-12d3-a456-426614174001
+          format: uuid
+          description: Link this account to an existing family member profile.
+      required:
+        - email
+        - password
+        - name
+        - roleNames
+    UpdateUserDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: jane.doe@example.com
+        password:
+          type: string
+          example: StrongPass123!
+          minLength: 8
+          format: password
+        name:
+          type: string
+          example: Jane Doe
+        roleNames:
+          example: *ref_15
+          description: Role names returned by GET /roles.
+          type: array
+          items:
+            type: string
+        missionaryId:
+          type: object
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+          description: Link this account to an existing missionary profile.
+        familyMemberId:
+          type: object
+          example: 123e4567-e89b-12d3-a456-426614174001
+          format: uuid
+          description: Link this account to an existing family member profile.
+    CreateRoleDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Donation auditor
+      required:
+        - name
+    UpdateRoleDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Donation auditor
+    AssignRolePermissionsDto:
+      type: object
+      properties:
+        permissionCodes:
+          example:
+            - donations.read
+            - reports.read
+          description: Permission codes from GET /permissions. An empty array removes all permissions.
+          type: array
+          items:
+            type: string
+      required:
+        - permissionCodes
+    CreateMissionFieldDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Hope Community Mission
+        country:
+          type: string
+          example: Ghana
+        region:
+          type: string
+          example: Northern Region
+        city:
+          type: string
+          example: Tamale
+        population:
+          type: number
+          example: 25000
+          minimum: 0
+        denomination:
+          type: string
+          example: The Redemption Faith Church
+        foundedAt:
+          type: string
+          example: '2020-03-15'
+          format: date
+        status:
+          type: string
+          enum: &ref_16
+            - planned
+            - planted
+            - active
+          example: active
+        description:
+          type: string
+          example: A growing community with limited access to clean water.
+        photoUrls:
+          example: &ref_17
+            - https://example.com/mission-field.jpg
+          type: array
+          items:
+            type: string
+        contactEmail:
+          type: string
+          example: contact@example.org
+      required:
+        - name
+        - country
+    UpdateMissionFieldDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Hope Community Mission
+        country:
+          type: string
+          example: Ghana
+        region:
+          type: string
+          example: Northern Region
+        city:
+          type: string
+          example: Tamale
+        population:
+          type: number
+          example: 25000
+          minimum: 0
+        denomination:
+          type: string
+          example: The Redemption Faith Church
+        foundedAt:
+          type: string
+          example: '2020-03-15'
+          format: date
+        status:
+          type: string
+          enum: *ref_16
+          example: active
+        description:
+          type: string
+          example: A growing community with limited access to clean water.
+        photoUrls:
+          example: *ref_17
+          type: array
+          items:
+            type: string
+        contactEmail:
+          type: string
+          example: contact@example.org
+    VerifyDto:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - verified
+            - rejected
+          example: verified
+        note:
+          type: string
+          example: Supporting documents reviewed
+      required:
+        - status
+    CreateMissionFieldNeedDto:
+      type: object
+      properties:
+        missionFieldId:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+          description: The mission field currently assigned to the authenticated missionary.
+        type:
+          type: string
+          enum: &ref_18
+            - building
+            - water
+            - medical
+            - education
+            - food
+            - transport
+            - equipment
+            - other
+          example: water
+        description:
+          type: string
+          example: Provide a clean water well for the community
+        targetAmount:
+          type: number
+          example: 5000
+          minimum: 0
+        priority:
+          type: number
+          example: 2
+          minimum: 1
+          maximum: 5
+      required:
+        - missionFieldId
+        - type
+        - description
+        - targetAmount
+    UpdateMissionFieldNeedDto:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: *ref_18
+          example: water
+        description:
+          type: string
+          example: Provide a clean water well for the community
+        targetAmount:
+          type: number
+          example: 5000
+          minimum: 0
+        priority:
+          type: number
+          example: 2
+          minimum: 1
+          maximum: 5
+    MissionarySignupDto:
+      type: object
+      properties:
+        fullName:
+          type: string
+          example: Jane Doe
+          maxLength: 120
+        email:
+          type: string
+          example: jane.doe@example.com
+          maxLength: 254
+        password:
+          type: string
+          example: StrongPass123!
+          minLength: 8
+          format: password
+        phone:
+          type: string
+          example: '+233201234567'
+          maxLength: 32
+        bio:
+          type: string
+          example: Serving communities across the northern region.
+      required:
+        - fullName
+        - email
+        - password
+    UpdateMissionaryDto:
+      type: object
+      properties:
+        fullName:
+          type: string
+          example: John Doe
+        bio:
+          type: string
+          example: Serving communities across the northern region.
+        photoUrl:
+          type: string
+          example: https://example.com/missionary.jpg
+          format: url
+        email:
+          type: string
+          example: john.doe@example.org
+        phone:
+          type: string
+          example: '+233201234567'
+        status:
+          type: string
+          enum:
+            - active
+            - furlough
+            - retired
+          example: active
+        assignedAt:
+          type: string
+          example: '2025-01-15'
+          format: date
+        missionFieldId:
+          type: object
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+          nullable: true
+    AssignMissionFieldDto:
+      type: object
+      properties:
+        missionFieldId:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+        assignedAt:
+          type: string
+          example: '2025-01-15'
+          format: date
+      required:
+        - missionFieldId
+    CreateFamilyMemberDto:
+      type: object
+      properties:
+        missionaryId:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+        fullName:
+          type: string
+          example: Mary Doe
+        relationship:
+          type: string
+          enum: &ref_19
+            - spouse
+            - child
+            - other
+          example: spouse
+        dateOfBirth:
+          type: string
+          example: '1990-06-15'
+          format: date
+        photoUrl:
+          type: string
+          example: https://example.com/family-member.jpg
+          format: url
+      required:
+        - missionaryId
+        - fullName
+        - relationship
+    UpdateFamilyMemberDto:
+      type: object
+      properties:
+        fullName:
+          type: string
+          example: Mary Doe
+        relationship:
+          type: string
+          enum: *ref_19
+          example: spouse
+        dateOfBirth:
+          type: string
+          example: '1990-06-15'
+          format: date
+        photoUrl:
+          type: string
+          example: https://example.com/family-member.jpg
+          format: url
+    CreateDonationDto:
+      type: object
+      properties:
+        donorName:
+          type: string
+          example: Jane Doe
+        donorEmail:
+          type: string
+          example: jane.doe@example.com
+        amount:
+          type: number
+          example: 250
+          minimum: 1
+        currency:
+          type: string
+          example: USD
+          minLength: 3
+          maxLength: 3
+        missionFieldId:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+        missionFieldNeedId:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174001
+          format: uuid
+        provider:
+          type: string
+          enum:
+            - stripe
+            - paystack
+          example: stripe
+      required:
+        - donorName
+        - donorEmail
+        - amount
+        - currency
+        - missionFieldId
+        - provider
+    CreateNewsletterSubscriptionDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: jane.doe@example.com
+          maxLength: 254
+        missionFieldId:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+        consent:
+          type: boolean
+          enum:
+            - true
+          description: Must be true to record explicit newsletter consent.
+      required:
+        - email
+        - missionFieldId
+        - consent
+    CreateMissionFieldNewsletterDto:
+      type: object
+      properties:
+        title:
+          type: string
+          example: A new community center for Hope Community Mission
+        content:
+          type: string
+          example: We are grateful to share an update from the mission field. This month, our community outreach...
+      required:
+        - title
+        - content
+    CreatePaidSubscriptionDto:
+      type: object
+      properties:
+        donorName:
+          type: string
+          example: Jane Doe
+        donorEmail:
+          type: string
+          example: jane.doe@example.com
+        missionFieldId:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+        amount:
+          type: number
+          example: 20
+          minimum: 1
+        currency:
+          type: string
+          example: USD
+          minLength: 3
+          maxLength: 3
+        interval:
+          type: string
+          enum:
+            - weekly
+            - monthly
+            - quarterly
+            - yearly
+          example: monthly
+        provider:
+          type: string
+          enum:
+            - stripe
+            - paystack
+          example: stripe
+        missionFieldNeedId:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174001
+          format: uuid
+          description: Optional need within the mission field to fund.
+      required:
+        - donorName
+        - donorEmail
+        - missionFieldId
+        - amount
+        - currency
+        - interval
+        - provider
