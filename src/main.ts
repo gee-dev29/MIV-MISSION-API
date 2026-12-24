@@ -2,8 +2,11 @@ import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { writeFileSync } from 'fs';
 import { join } from 'path';
+import { dump } from 'js-yaml';
 import { AppModule } from './app.module';
+import { applyApiOperationIds } from './common/openapi/operation-id';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -35,8 +38,14 @@ async function bootstrap() {
     .setVersion('1.0')
     .addBearerAuth()
     .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  const document = applyApiOperationIds(
+    SwaggerModule.createDocument(app, swaggerConfig),
+  );
   SwaggerModule.setup('api/docs', app, document);
+
+  // Keep a generated OpenAPI spec on disk so it never goes stale.
+  const specPath = join(process.cwd(), 'openapi.yaml');
+  writeFileSync(specPath, dump(document, { lineWidth: -1 }));
 
   const port = process.env.PORT ?? 3000;
   await app.listen(port);
