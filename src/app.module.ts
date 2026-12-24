@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerGuard } from '@nestjs/throttler';
+import { ScheduleModule } from '@nestjs/schedule';
 import { AppController } from './app.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ThrottlerModule } from '@nestjs/throttler';
@@ -34,6 +35,7 @@ import { NewsletterSubscriptionsModule } from './newsletter-subscriptions/newsle
       useFactory: buildTypeOrmOptions,
     }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 30 }]),
+    ScheduleModule.forRoot(),
 
     AuthModule,
     UsersModule,
