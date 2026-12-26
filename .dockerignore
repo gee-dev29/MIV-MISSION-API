@@ -1,9 +1,9 @@
 .git
 .env
 .env.*
-node_modules
-dist
-coverage
-uploads
-test
+/node_modules
+/dist
+/coverage
+/uploads
+/test
 npm-debug.log
