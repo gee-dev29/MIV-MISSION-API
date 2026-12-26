@@ -32,4 +32,12 @@ export const envValidationSchema = Joi.object({
   SEED_SUPER_ADMIN_PASSWORD: Joi.string().allow('').optional(),
 
   UPLOADS_DIR: Joi.string().default('uploads'),
+
+  MINIO_ENDPOINT: Joi.string().default('localhost'),
+  MINIO_PORT: Joi.number().integer().min(1).max(65535).default(9000),
+  MINIO_USE_SSL: Joi.boolean().default(false),
+  MINIO_ACCESS_KEY: Joi.string().allow('').optional(),
+  MINIO_SECRET_KEY: Joi.string().allow('').optional(),
+  MINIO_BUCKET: Joi.string().default('miv-mission-uploads'),
+  MINIO_PUBLIC_URL: Joi.string().uri().allow('').optional(),
 });

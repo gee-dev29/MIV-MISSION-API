@@ -96,6 +96,7 @@ describe('MissionFieldNewslettersService', () => {
       {
         title: 'Field update',
         content: 'Our community outreach is growing.',
+        coverImageUrl: 'https://example.com/cover.jpg',
       },
       {
         id: 'admin-1',
@@ -119,12 +120,14 @@ describe('MissionFieldNewslettersService', () => {
       'Field update',
       'Our community outreach is growing.',
       'contact@example.org',
+      'https://example.com/cover.jpg',
     );
     expect(result).toEqual(
       expect.objectContaining({
         id: 'newsletter-1',
         missionFieldId: 'field-1',
         missionaryId: 'missionary-1',
+        coverImageUrl: 'https://example.com/cover.jpg',
         recipientCount: 2,
         sentCount: 2,
         failedCount: 0,

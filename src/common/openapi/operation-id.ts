@@ -80,6 +80,7 @@ export const OPERATION_IDS: Record<string, string> = {
   'GET /reports/mission-fields/{missionFieldId}/needs/{needId}':
     'getMissionFieldNeedAnalytics',
   'POST /uploads/image': 'uploadImage',
+  'POST /uploads/video': 'uploadVideo',
 };
 
 interface OperationLike {

@@ -58,6 +58,9 @@ describe('route permission catalog', () => {
     expect(DEFAULT_ROLE_PERMISSIONS.Missionary).toContain(
       PermissionCode.MISSION_FIELD_NEWSLETTERS_CREATE,
     );
+    expect(DEFAULT_ROLE_PERMISSIONS.Missionary).toContain(
+      PermissionCode.UPLOADS_CREATE,
+    );
     expect(DEFAULT_ROLE_PERMISSIONS['Super administrator']).toContain(
       PermissionCode.MISSION_FIELD_NEWSLETTERS_CREATE,
     );

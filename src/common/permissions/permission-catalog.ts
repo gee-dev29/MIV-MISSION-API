@@ -214,7 +214,7 @@ export const ROUTE_PERMISSIONS: readonly RoutePermission[] = [
     code: PermissionCode.UPLOADS_CREATE,
     method: 'POST',
     path: '/uploads/image',
-    description: 'Upload an image for a mission record',
+    description: 'Upload an image or video for a mission record',
   },
   {
     code: PermissionCode.DONATIONS_READ,
@@ -295,6 +295,7 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, PermissionCode[]> = {
     PermissionCode.MISSION_FIELD_NEEDS_CREATE,
     PermissionCode.FAMILY_MEMBERS_CREATE,
     PermissionCode.MISSION_FIELD_NEWSLETTERS_CREATE,
+    PermissionCode.UPLOADS_CREATE,
   ],
   'Family member': [],
 };

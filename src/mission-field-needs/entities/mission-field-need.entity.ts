@@ -57,6 +57,9 @@ export class MissionFieldNeed {
   @Column({ default: 3 })
   priority!: number;
 
+  @Column({ type: 'jsonb', nullable: true })
+  attachmentUrls!: string[] | null;
+
   @Column({
     type: 'enum',
     enum: MissionFieldNeedStatus,

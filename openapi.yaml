@@ -1091,16 +1091,62 @@ paths:
       tags: *ref_14
   /uploads/image:
     post:
-      description: POST /uploads/image
+      description: Upload an image file to MinIO storage
       operationId: uploadImage
+      summary: Upload an image file to MinIO storage
       parameters: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Image file (JPEG, PNG, WebP, or GIF; max 5 MB).
       responses:
         '201':
-          description: ''
-      security:
+          description: Image uploaded successfully to MinIO.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadResponseDto'
+      security: &ref_15
         - bearer: []
-      tags:
+      tags: &ref_16
         - uploads
+  /uploads/video:
+    post:
+      description: Upload a video file to MinIO storage
+      operationId: uploadVideo
+      summary: Upload a video file to MinIO storage
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Video file (MP4, WebM, MOV, or OGG; max 100 MB).
+      responses:
+        '201':
+          description: Video uploaded successfully to MinIO.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadResponseDto'
+      security: *ref_15
+      tags: *ref_16
 info:
   title: MIV Mission API
   description: 'API for Men Of Issachar Vision (M.I.V.) mission program: mission fields, missionaries, mission field needs, and donations.'
@@ -1167,8 +1213,14 @@ components:
         name:
           type: string
           example: Jane Doe
+        photoUrl:
+          type: string
+          example: https://example.com/profile.jpg
+          format: url
+          nullable: true
+          description: Optional profile photo URL for the user.
         roleNames:
-          example: &ref_15
+          example: &ref_17
             - Mission field manager
           description: Role names returned by GET /roles.
           type: array
@@ -1203,8 +1255,14 @@ components:
         name:
           type: string
           example: Jane Doe
+        photoUrl:
+          type: string
+          example: https://example.com/profile.jpg
+          format: url
+          nullable: true
+          description: Optional profile photo URL for the user.
         roleNames:
-          example: *ref_15
+          example: *ref_17
           description: Role names returned by GET /roles.
           type: array
           items:
@@ -1274,7 +1332,7 @@ components:
           format: date
         status:
           type: string
-          enum: &ref_16
+          enum: &ref_18
             - planned
             - planted
             - active
@@ -1283,7 +1341,7 @@ components:
           type: string
           example: A growing community with limited access to clean water.
         photoUrls:
-          example: &ref_17
+          example: &ref_19
             - https://example.com/mission-field.jpg
           type: array
           items:
@@ -1322,13 +1380,13 @@ components:
           format: date
         status:
           type: string
-          enum: *ref_16
+          enum: *ref_18
           example: active
         description:
           type: string
           example: A growing community with limited access to clean water.
         photoUrls:
-          example: *ref_17
+          example: *ref_19
           type: array
           items:
             type: string
@@ -1359,7 +1417,7 @@ components:
           description: The mission field currently assigned to the authenticated missionary.
         type:
           type: string
-          enum: &ref_18
+          enum: &ref_20
             - building
             - water
             - medical
@@ -1381,6 +1439,13 @@ components:
           example: 2
           minimum: 1
           maximum: 5
+        attachmentUrls:
+          example: &ref_21
+            - https://example.com/need-photo.jpg
+          description: Optional URLs of images, videos, or supporting attachments for the need.
+          type: array
+          items:
+            type: string
       required:
         - missionFieldId
         - type
@@ -1391,7 +1456,7 @@ components:
       properties:
         type:
           type: string
-          enum: *ref_18
+          enum: *ref_20
           example: water
         description:
           type: string
@@ -1405,6 +1470,12 @@ components:
           example: 2
           minimum: 1
           maximum: 5
+        attachmentUrls:
+          example: *ref_21
+          description: Optional URLs of images, videos, or supporting attachments for the need.
+          type: array
+          items:
+            type: string
     MissionarySignupDto:
       type: object
       properties:
@@ -1428,6 +1499,10 @@ components:
         bio:
           type: string
           example: Serving communities across the northern region.
+        photoUrl:
+          type: string
+          example: https://example.com/missionary.jpg
+          format: url
       required:
         - fullName
         - email
@@ -1492,7 +1567,7 @@ components:
           example: Mary Doe
         relationship:
           type: string
-          enum: &ref_19
+          enum: &ref_22
             - spouse
             - child
             - other
@@ -1517,7 +1592,7 @@ components:
           example: Mary Doe
         relationship:
           type: string
-          enum: *ref_19
+          enum: *ref_22
           example: spouse
         dateOfBirth:
           type: string
@@ -1595,6 +1670,11 @@ components:
         content:
           type: string
           example: We are grateful to share an update from the mission field. This month, our community outreach...
+        coverImageUrl:
+          type: string
+          example: https://example.com/newsletter-cover.jpg
+          format: url
+          description: Optional cover image URL for the newsletter.
       required:
         - title
         - content
@@ -1647,3 +1727,28 @@ components:
         - currency
         - interval
         - provider
+    UploadResponseDto:
+      type: object
+      properties:
+        url:
+          type: string
+          example: http://localhost:9000/miv-mission-uploads/images/550e8400-e29b-41d4-a716-446655440000.jpg
+          format: url
+          description: Public URL of the uploaded media file in MinIO.
+        key:
+          type: string
+          example: images/550e8400-e29b-41d4-a716-446655440000.jpg
+          description: Object key inside the MinIO bucket.
+        mimeType:
+          type: string
+          example: image/jpeg
+          description: MIME type of the uploaded file.
+        size:
+          type: number
+          example: 204800
+          description: File size in bytes.
+      required:
+        - url
+        - key
+        - mimeType
+        - size

@@ -1,6 +1,7 @@
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  IsArray,
   IsEnum,
   IsInt,
   IsNumber,
@@ -8,6 +9,7 @@ import {
   IsString,
   IsUUID,
   Max,
+  MaxLength,
   Min,
 } from 'class-validator';
 import { MissionFieldNeedType } from '../entities/mission-field-need.entity';
@@ -46,4 +48,16 @@ export class CreateMissionFieldNeedDto {
   @Min(1)
   @Max(5)
   priority?: number;
+
+  @ApiPropertyOptional({
+    type: [String],
+    example: ['https://example.com/need-photo.jpg'],
+    description:
+      'Optional URLs of images, videos, or supporting attachments for the need.',
+  })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  @MaxLength(2048, { each: true })
+  attachmentUrls?: string[];
 }

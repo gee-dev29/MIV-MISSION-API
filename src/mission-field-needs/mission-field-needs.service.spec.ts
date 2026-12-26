@@ -23,6 +23,7 @@ describe('MissionFieldNeedsService.create', () => {
     type: MissionFieldNeedType.WATER,
     description: 'Build a clean water well',
     targetAmount: 5000,
+    attachmentUrls: ['https://example.com/well-site.jpg'],
   };
   const missionaryUser: AuthenticatedUser = {
     id: 'user-1',

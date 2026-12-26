@@ -70,6 +70,7 @@ export class MissionFieldNewslettersService {
         'Newsletter title and content cannot be empty',
       );
     }
+    const coverImageUrl = dto.coverImageUrl?.trim() || null;
 
     const subscriptions = await this.subscriptionsRepository.find({
       where: { missionFieldId, isActive: true },
@@ -88,6 +89,7 @@ export class MissionFieldNewslettersService {
         createdByUserId: user.id,
         title,
         content,
+        coverImageUrl,
         recipientCount: recipients.length,
         sentCount: 0,
         failedCount: 0,
@@ -101,6 +103,7 @@ export class MissionFieldNewslettersService {
       title,
       content,
       missionField.contactEmail,
+      coverImageUrl,
     );
 
     newsletter.sentCount = delivery.sent;
@@ -113,6 +116,7 @@ export class MissionFieldNewslettersService {
       missionFieldId,
       missionaryId: missionary.id,
       title: newsletter.title,
+      coverImageUrl: newsletter.coverImageUrl,
       recipientCount: newsletter.recipientCount,
       sentCount: newsletter.sentCount,
       failedCount: newsletter.failedCount,

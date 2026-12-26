@@ -42,4 +42,13 @@ export class MissionarySignupDto {
   @IsOptional()
   @IsString()
   bio?: string;
+
+  @ApiPropertyOptional({
+    example: 'https://example.com/missionary.jpg',
+    format: 'url',
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2048)
+  photoUrl?: string;
 }
