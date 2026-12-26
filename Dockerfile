@@ -17,13 +17,13 @@ RUN apk add --no-cache tini \
   && addgroup -S app \
   && adduser -S app -G app \
   && mkdir -p uploads \
-  && chown app:app uploads
+  && chown -R app:app /app
 COPY --from=build --chown=app:app /app/node_modules ./node_modules
 COPY --from=build --chown=app:app /app/dist ./dist
 COPY --chown=app:app package.json ./
 USER app
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 \
-  CMD wget -qO- http://127.0.0.1:3000/health || exit 1
+  CMD sh -c 'wget -qO- "http://127.0.0.1:${PORT:-3000}/health" || exit 1'
 ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["sh", "-c", "npm run migration:run:prod && exec npm run start:prod"]
