@@ -2,7 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { writeFileSync } from 'fs';
+import { existsSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { dump } from 'js-yaml';
 import { AppModule } from './app.module';
@@ -21,12 +21,12 @@ async function bootstrap() {
     }),
   );
 
-  app.useStaticAssets(
-    join(process.cwd(), process.env.UPLOADS_DIR ?? 'uploads'),
-    {
+  const uploadsPath = join(process.cwd(), process.env.UPLOADS_DIR ?? 'uploads');
+  if (existsSync(uploadsPath)) {
+    app.useStaticAssets(uploadsPath, {
       prefix: '/uploads/',
-    },
-  );
+    });
+  }
 
   app.enableCors();
 
@@ -43,9 +43,11 @@ async function bootstrap() {
   );
   SwaggerModule.setup('api/docs', app, document);
 
-  // Keep a generated OpenAPI spec on disk so it never goes stale.
-  const specPath = join(process.cwd(), 'openapi.yaml');
-  writeFileSync(specPath, dump(document, { lineWidth: -1 }));
+  if (process.env.NODE_ENV !== 'production') {
+    // Keep a generated OpenAPI spec on disk so it never goes stale.
+    const specPath = join(process.cwd(), 'openapi.yaml');
+    writeFileSync(specPath, dump(document, { lineWidth: -1 }));
+  }
 
   const port = process.env.PORT ?? 3000;
   await app.listen(port);
