@@ -57,7 +57,7 @@ export class CreateUsersRolesAndPermissions1794221452873 implements MigrationInt
     for (const role of LEGACY_DEFAULT_ROLES) {
       await queryRunner.query(
         `INSERT INTO "roles" ("code", "name", "description", "isSystem") VALUES ($1, $2, $3, true) ON CONFLICT ("code") DO NOTHING`,
-        [role.name, role.description],
+        [role.code, role.name, role.description],
       );
     }
 
