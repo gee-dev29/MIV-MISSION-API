@@ -29,6 +29,7 @@ export const PermissionCode = {
   FAMILY_MEMBERS_DELETE: 'family_members.delete',
   UPLOADS_CREATE: 'uploads.create',
   DONATIONS_READ: 'donations.read',
+  PAID_SUBSCRIPTIONS_READ: 'paid_subscriptions.read',
   NEWSLETTER_SUBSCRIPTIONS_READ: 'newsletter_subscriptions.read',
   REPORTS_OVERVIEW: 'reports.overview',
   REPORTS_MISSION_FIELD_SUMMARY: 'reports.mission_field_summary',
@@ -222,6 +223,12 @@ export const ROUTE_PERMISSIONS: readonly RoutePermission[] = [
     description: 'List donations',
   },
   {
+    code: PermissionCode.PAID_SUBSCRIPTIONS_READ,
+    method: 'GET',
+    path: '/paid-subscriptions',
+    description: 'List paid supporter subscriptions',
+  },
+  {
     code: PermissionCode.NEWSLETTER_SUBSCRIPTIONS_READ,
     method: 'GET',
     path: '/newsletter-subscriptions/mission-fields/:missionFieldId',
@@ -279,6 +286,7 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, PermissionCode[]> = {
   ],
   'Finance manager': [
     PermissionCode.DONATIONS_READ,
+    PermissionCode.PAID_SUBSCRIPTIONS_READ,
     PermissionCode.REPORTS_OVERVIEW,
     PermissionCode.REPORTS_MISSION_FIELD_SUMMARY,
     PermissionCode.REPORTS_MISSION_FIELD_TRENDS,
