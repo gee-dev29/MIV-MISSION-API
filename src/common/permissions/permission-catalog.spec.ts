@@ -64,14 +64,14 @@ describe('route permission catalog', () => {
     expect(DEFAULT_ROLE_PERMISSIONS['Super administrator']).toContain(
       PermissionCode.MISSION_FIELD_NEWSLETTERS_CREATE,
     );
-    expect(DEFAULT_ROLE_PERMISSIONS['Mission field manager']).not.toContain(
-      PermissionCode.MISSION_FIELD_NEEDS_CREATE,
-    );
     expect(DEFAULT_ROLE_PERMISSIONS['Super administrator']).toContain(
       PermissionCode.MISSIONARIES_ASSIGN_FIELD,
     );
-    expect(DEFAULT_ROLE_PERMISSIONS['Mission field manager']).not.toContain(
-      PermissionCode.MISSIONARIES_ASSIGN_FIELD,
-    );
+    expect(DEFAULT_ROLE_PERMISSIONS.Supporter).toEqual([]);
+    expect(Object.keys(DEFAULT_ROLE_PERMISSIONS).sort()).toEqual([
+      'Missionary',
+      'Super administrator',
+      'Supporter',
+    ]);
   });
 });

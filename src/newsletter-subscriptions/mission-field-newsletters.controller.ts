@@ -13,6 +13,7 @@ import { PermissionsGuard } from '../common/guards/permissions.guard';
 import { PermissionCode } from '../common/permissions/permission-catalog';
 import { AuthenticatedUser } from '../users/users.service';
 import { CreateMissionFieldNewsletterDto } from './dto/create-mission-field-newsletter.dto';
+import { MissionFieldNewsletterResponseDto } from './dto/mission-field-newsletter-response.dto';
 import { MissionFieldNewslettersService } from './mission-field-newsletters.service';
 
 @ApiTags('mission-field-newsletters')
@@ -35,6 +36,7 @@ export class MissionFieldNewslettersController {
     format: 'uuid',
   })
   @ApiCreatedResponse({
+    type: MissionFieldNewsletterResponseDto,
     description:
       'Newsletter created and sent to active subscribers of the missionary’s assigned field',
   })

@@ -9,11 +9,17 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { Request } from 'express';
 import { MissionFieldNeedsService } from './mission-field-needs.service';
 import { CreateMissionFieldNeedDto } from './dto/create-mission-field-need.dto';
 import { UpdateMissionFieldNeedDto } from './dto/update-mission-field-need.dto';
+import { MissionFieldNeedResponseDto } from './dto/mission-field-need-response.dto';
 import { VerifyDto } from '../common/dto/verify.dto';
 import { RequirePermissions } from '../common/decorators/permissions.decorator';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
@@ -31,6 +37,7 @@ export class MissionFieldNeedsController {
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
   @Get('mission-fields/:missionFieldId/needs')
+  @ApiOkResponse({ type: [MissionFieldNeedResponseDto] })
   findAllForMissionFieldPublic(
     @Param('missionFieldId') missionFieldId: string,
   ) {
@@ -43,6 +50,7 @@ export class MissionFieldNeedsController {
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Get('mission-fields/:missionFieldId/needs/admin')
   @RequirePermissions(PermissionCode.MISSION_FIELD_NEEDS_READ_ADMIN)
+  @ApiOkResponse({ type: [MissionFieldNeedResponseDto] })
   findAllForMissionFieldAdmin(@Param('missionFieldId') missionFieldId: string) {
     return this.missionFieldNeedsService.findAllForMissionFieldAdmin(
       missionFieldId,
@@ -52,6 +60,7 @@ export class MissionFieldNeedsController {
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
   @Get('mission-field-needs/:id')
+  @ApiOkResponse({ type: MissionFieldNeedResponseDto })
   findOnePublic(@Param('id') id: string) {
     return this.missionFieldNeedsService.findOnePublic(id);
   }
@@ -60,6 +69,7 @@ export class MissionFieldNeedsController {
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Post('mission-field-needs')
   @RequirePermissions(PermissionCode.MISSION_FIELD_NEEDS_CREATE)
+  @ApiCreatedResponse({ type: MissionFieldNeedResponseDto })
   create(
     @Req() request: Request & { user: AuthenticatedUser },
     @Body() dto: CreateMissionFieldNeedDto,
@@ -71,6 +81,7 @@ export class MissionFieldNeedsController {
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Patch('mission-field-needs/:id')
   @RequirePermissions(PermissionCode.MISSION_FIELD_NEEDS_UPDATE)
+  @ApiOkResponse({ type: MissionFieldNeedResponseDto })
   update(@Param('id') id: string, @Body() dto: UpdateMissionFieldNeedDto) {
     return this.missionFieldNeedsService.update(id, dto);
   }
@@ -79,6 +90,7 @@ export class MissionFieldNeedsController {
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Patch('mission-field-needs/:id/verify')
   @RequirePermissions(PermissionCode.MISSION_FIELD_NEEDS_VERIFY)
+  @ApiOkResponse({ type: MissionFieldNeedResponseDto })
   verify(@Param('id') id: string, @Body() dto: VerifyDto) {
     return this.missionFieldNeedsService.verify(id, dto);
   }
@@ -87,6 +99,7 @@ export class MissionFieldNeedsController {
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Delete('mission-field-needs/:id')
   @RequirePermissions(PermissionCode.MISSION_FIELD_NEEDS_DELETE)
+  @ApiOkResponse({ description: 'Mission field need deleted' })
   remove(@Param('id') id: string) {
     return this.missionFieldNeedsService.remove(id);
   }

@@ -265,37 +265,11 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, PermissionCode[]> = {
   'Super administrator': Object.values(PermissionCode).filter(
     (code) => code !== PermissionCode.MISSION_FIELD_NEEDS_CREATE,
   ),
-  'Mission field manager': [
-    PermissionCode.MISSION_FIELDS_LIST_ADMIN,
-    PermissionCode.MISSION_FIELDS_VIEW_ADMIN,
-    PermissionCode.MISSION_FIELDS_CREATE,
-    PermissionCode.MISSION_FIELDS_UPDATE,
-    PermissionCode.MISSION_FIELD_NEEDS_READ_ADMIN,
-    PermissionCode.MISSION_FIELD_NEEDS_UPDATE,
-    PermissionCode.MISSIONARIES_UPDATE,
-    PermissionCode.FAMILY_MEMBERS_CREATE,
-    PermissionCode.FAMILY_MEMBERS_UPDATE,
-    PermissionCode.UPLOADS_CREATE,
-  ],
-  Verifier: [
-    PermissionCode.MISSION_FIELDS_LIST_ADMIN,
-    PermissionCode.MISSION_FIELDS_VIEW_ADMIN,
-    PermissionCode.MISSION_FIELDS_VERIFY,
-    PermissionCode.MISSION_FIELD_NEEDS_READ_ADMIN,
-    PermissionCode.MISSION_FIELD_NEEDS_VERIFY,
-  ],
-  'Finance manager': [
-    PermissionCode.DONATIONS_READ,
-    PermissionCode.PAID_SUBSCRIPTIONS_READ,
-    PermissionCode.REPORTS_OVERVIEW,
-    PermissionCode.REPORTS_MISSION_FIELD_SUMMARY,
-    PermissionCode.REPORTS_MISSION_FIELD_TRENDS,
-  ],
   Missionary: [
     PermissionCode.MISSION_FIELD_NEEDS_CREATE,
     PermissionCode.FAMILY_MEMBERS_CREATE,
     PermissionCode.MISSION_FIELD_NEWSLETTERS_CREATE,
     PermissionCode.UPLOADS_CREATE,
   ],
-  'Family member': [],
+  Supporter: [],
 };

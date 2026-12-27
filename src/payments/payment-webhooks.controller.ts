@@ -31,7 +31,13 @@ export class PaymentWebhooksController {
       'Configure this endpoint in Stripe with checkout.session.completed, checkout.session.expired, checkout.session.async_payment_succeeded, and checkout.session.async_payment_failed events.',
   })
   @ApiBody({ schema: { type: 'object', additionalProperties: true } })
-  @ApiOkResponse({ description: 'Webhook event accepted' })
+  @ApiOkResponse({
+    description: 'Webhook event accepted',
+    schema: {
+      type: 'object',
+      properties: { received: { type: 'boolean', example: true } },
+    },
+  })
   async handleStripe(@Req() req: RawBodyRequest<Request>) {
     return this.handle(PaymentProviderName.STRIPE, req);
   }
@@ -44,7 +50,13 @@ export class PaymentWebhooksController {
       'Configure this endpoint in Paystack for charge.success events.',
   })
   @ApiBody({ schema: { type: 'object', additionalProperties: true } })
-  @ApiOkResponse({ description: 'Webhook event accepted' })
+  @ApiOkResponse({
+    description: 'Webhook event accepted',
+    schema: {
+      type: 'object',
+      properties: { received: { type: 'boolean', example: true } },
+    },
+  })
   async handlePaystack(@Req() req: RawBodyRequest<Request>) {
     return this.handle(PaymentProviderName.PAYSTACK, req);
   }

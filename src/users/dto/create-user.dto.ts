@@ -42,7 +42,7 @@ export class CreateUserDto {
 
   @ApiProperty({
     type: [String],
-    example: ['Mission field manager'],
+    example: ['Missionary'],
     description: 'Role names returned by GET /roles.',
   })
   @IsArray()

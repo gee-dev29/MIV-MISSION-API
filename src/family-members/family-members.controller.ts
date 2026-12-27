@@ -9,11 +9,17 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { Request } from 'express';
 import { FamilyMembersService } from './family-members.service';
 import { CreateFamilyMemberDto } from './dto/create-family-member.dto';
 import { UpdateFamilyMemberDto } from './dto/update-family-member.dto';
+import { FamilyMemberResponseDto } from './dto/family-member-response.dto';
 import { RequirePermissions } from '../common/decorators/permissions.decorator';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { PermissionsGuard } from '../common/guards/permissions.guard';
@@ -28,6 +34,7 @@ export class FamilyMembersController {
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
   @Get('missionaries/:missionaryId/family')
+  @ApiOkResponse({ type: [FamilyMemberResponseDto] })
   findAllForMissionary(@Param('missionaryId') missionaryId: string) {
     return this.familyMembersService.findAllForMissionary(missionaryId);
   }
@@ -36,6 +43,7 @@ export class FamilyMembersController {
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Post('family-members')
   @RequirePermissions(PermissionCode.FAMILY_MEMBERS_CREATE)
+  @ApiCreatedResponse({ type: FamilyMemberResponseDto })
   create(
     @Req() request: Request & { user: AuthenticatedUser },
     @Body() dto: CreateFamilyMemberDto,
@@ -47,6 +55,7 @@ export class FamilyMembersController {
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Patch('family-members/:id')
   @RequirePermissions(PermissionCode.FAMILY_MEMBERS_UPDATE)
+  @ApiOkResponse({ type: FamilyMemberResponseDto })
   update(@Param('id') id: string, @Body() dto: UpdateFamilyMemberDto) {
     return this.familyMembersService.update(id, dto);
   }
@@ -55,6 +64,7 @@ export class FamilyMembersController {
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Delete('family-members/:id')
   @RequirePermissions(PermissionCode.FAMILY_MEMBERS_DELETE)
+  @ApiOkResponse({ description: 'Family member deleted' })
   remove(@Param('id') id: string) {
     return this.familyMembersService.remove(id);
   }
