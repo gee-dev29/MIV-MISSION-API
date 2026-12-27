@@ -11,8 +11,9 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { Request } from 'express';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiCreatedResponse, ApiTags } from '@nestjs/swagger';
 import { AuthService } from '../auth/auth.service';
+import { AuthResponseDto } from '../auth/dto/auth-response.dto';
 import { MissionarySignupDto } from '../auth/dto/missionary-signup.dto';
 import { MissionariesService } from './missionaries.service';
 import { UpdateMissionaryDto } from './dto/update-missionary.dto';
@@ -47,7 +48,12 @@ export class MissionariesController {
   }
 
   @Post()
-  signup(@Body() dto: MissionarySignupDto) {
+  @ApiCreatedResponse({
+    type: AuthResponseDto,
+    description:
+      'Missionary profile and user account created with JWT access token.',
+  })
+  signup(@Body() dto: MissionarySignupDto): Promise<AuthResponseDto> {
     return this.authService.registerMissionary(dto);
   }
 
