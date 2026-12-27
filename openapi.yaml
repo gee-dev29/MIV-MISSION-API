@@ -1380,6 +1380,27 @@ paths:
                 $ref: '#/components/schemas/UploadResponseDto'
       security: *ref_15
       tags: *ref_16
+  /messages:
+    post:
+      description: Public endpoint. Accepts a contact form submission and emails it to the admin address. No authentication required.
+      operationId: sendMessage
+      summary: Send a message to the administrators
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMessageDto'
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponseDto'
+      tags:
+        - messages
 info:
   title: MIV Mission API
   description: 'API for Men Of Issachar Vision (M.I.V.) mission program: mission fields, missionaries, mission field needs, and donations.'
@@ -3336,3 +3357,26 @@ components:
         - key
         - mimeType
         - size
+    CreateMessageDto:
+      type: object
+      properties:
+        fullName:
+          type: string
+          example: Jane Doe
+        email:
+          type: string
+          example: jane.doe@example.com
+        phoneNumber:
+          type: string
+          example: +234 801 234 5678
+        subject:
+          type: string
+          example: Question about supporting a mission field
+        message:
+          type: string
+          example: I would like to know how I can support...
+      required:
+        - fullName
+        - email
+        - subject
+        - message
