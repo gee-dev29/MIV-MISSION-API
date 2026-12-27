@@ -55,8 +55,8 @@ Login at `POST /auth/login`. Administrators manage accounts through `/users`,
 roles through `/roles`, and the route-based permission catalog through
 `/permissions`. Permissions are defined for protected HTTP routes in code;
 super administrators can assign those permissions to system or custom roles.
-Existing admin accounts are migrated to the Super administrator or Mission
-field manager role without losing their account data.
+Existing admin accounts are migrated to the Super administrator role without
+losing their account data.
 
 ### Password recovery
 
@@ -89,17 +89,15 @@ setting `NODE_ENV=production` does not switch Mailtrap Sandbox to live delivery.
 The default role names are:
 
 - `Super administrator`: all administrative route permissions except missionary-only
-  need submission.
-- `Mission field manager`: read and create/update mission fields; read/update needs,
-  missionaries, and family records; and upload images. Need creation is reserved
-  for missionaries; the role has no verification, deletion, or finance access.
-- `Verifier`: read administrative mission-field and need records, then verify
-  or reject them.
-- `Finance manager`: list donations and view reports.
-- `Missionary` and `Family member`: account labels for linked profiles; no
-  private routes are assigned to family members. Missionaries can submit needs
-  only for their currently assigned mission field and add family records only
-  to their own profile; submitted needs require review.
+  need submission (`mission_field_needs.create`).
+- `Missionary`: submit needs only for their currently assigned mission field,
+  add family records only to their own profile, publish newsletters under
+  their profile, and upload images. Submitted needs require review.
+- `Supporter`: authenticated account with no assigned route permissions;
+  supporters interact through the public donation and subscription endpoints.
+
+Super administrators can still create custom roles and grant any catalogued
+permission to them through `/roles` and `/permissions`.
 
 User creation and updates accept role names from `GET /roles`.
 
