@@ -37,6 +37,10 @@ paths:
       responses:
         '202':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponseDto'
       tags: *ref_0
   /auth/reset-password:
     post:
@@ -50,8 +54,12 @@ paths:
             schema:
               $ref: '#/components/schemas/ResetPasswordDto'
       responses:
-        '201':
+        '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponseDto'
       tags: *ref_0
   /users:
     get:
@@ -61,6 +69,12 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserResponseDto'
       security: &ref_1
         - bearer: []
       tags: &ref_2
@@ -78,6 +92,10 @@ paths:
       responses:
         '201':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponseDto'
       security: *ref_1
       tags: *ref_2
   /users/{id}:
@@ -99,6 +117,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponseDto'
       security: *ref_1
       tags: *ref_2
     delete:
@@ -112,7 +134,11 @@ paths:
             type: string
       responses:
         '200':
-          description: ''
+          description: Deactivated user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponseDto'
       security: *ref_1
       tags: *ref_2
   /roles:
@@ -123,6 +149,12 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoleResponseDto'
       security: &ref_3
         - bearer: []
       tags: &ref_4
@@ -140,6 +172,10 @@ paths:
       responses:
         '201':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleResponseDto'
       security: *ref_3
       tags: *ref_4
   /roles/{id}:
@@ -161,6 +197,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleResponseDto'
       security: *ref_3
       tags: *ref_4
     delete:
@@ -175,6 +215,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteResultDto'
       security: *ref_3
       tags: *ref_4
   /roles/{id}/permissions:
@@ -196,6 +240,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleResponseDto'
       security: *ref_3
       tags: *ref_4
   /permissions:
@@ -206,6 +254,12 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PermissionResponseDto'
       security:
         - bearer: []
       tags:
@@ -241,6 +295,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldListResponseDto'
       security:
         - bearer: []
       tags: &ref_5
@@ -258,6 +316,10 @@ paths:
       responses:
         '201':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldResponseDto'
       security:
         - bearer: []
       tags: *ref_5
@@ -274,6 +336,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldResponseDto'
       security:
         - bearer: []
       tags: *ref_5
@@ -295,6 +361,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldResponseDto'
       security:
         - bearer: []
       tags: *ref_5
@@ -309,7 +379,7 @@ paths:
             type: string
       responses:
         '200':
-          description: ''
+          description: Mission field deleted
       security:
         - bearer: []
       tags: *ref_5
@@ -326,6 +396,12 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MissionaryHistoryItemDto'
       security:
         - bearer: []
       tags: *ref_5
@@ -360,6 +436,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldListResponseDto'
       security:
         - bearer: []
       tags: *ref_5
@@ -376,6 +456,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldResponseDto'
       security:
         - bearer: []
       tags: *ref_5
@@ -398,6 +482,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldResponseDto'
       security:
         - bearer: []
       tags: *ref_5
@@ -414,6 +502,12 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MissionFieldNeedResponseDto'
       security:
         - bearer: []
       tags: &ref_6
@@ -431,6 +525,12 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MissionFieldNeedResponseDto'
       security:
         - bearer: []
       tags: *ref_6
@@ -447,6 +547,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldNeedResponseDto'
       security:
         - bearer: []
       tags: *ref_6
@@ -468,6 +572,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldNeedResponseDto'
       security:
         - bearer: []
       tags: *ref_6
@@ -482,7 +590,7 @@ paths:
             type: string
       responses:
         '200':
-          description: ''
+          description: Mission field need deleted
       security:
         - bearer: []
       tags: *ref_6
@@ -500,6 +608,10 @@ paths:
       responses:
         '201':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldNeedResponseDto'
       security:
         - bearer: []
       tags: *ref_6
@@ -522,6 +634,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldNeedResponseDto'
       security:
         - bearer: []
       tags: *ref_6
@@ -550,6 +666,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionaryListResponseDto'
       security:
         - bearer: []
       tags: &ref_7
@@ -585,6 +705,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionaryResponseDto'
       security:
         - bearer: []
       tags: *ref_7
@@ -606,6 +730,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionaryUpdateResponseDto'
       security:
         - bearer: []
       tags: *ref_7
@@ -620,7 +748,7 @@ paths:
             type: string
       responses:
         '200':
-          description: ''
+          description: Missionary deleted
       security:
         - bearer: []
       tags: *ref_7
@@ -643,6 +771,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionaryUpdateResponseDto'
       security:
         - bearer: []
       tags: *ref_7
@@ -659,6 +791,12 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FamilyMemberResponseDto'
       security:
         - bearer: []
       tags: &ref_8
@@ -677,6 +815,10 @@ paths:
       responses:
         '201':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyMemberResponseDto'
       security:
         - bearer: []
       tags: *ref_8
@@ -699,6 +841,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyMemberResponseDto'
       security:
         - bearer: []
       tags: *ref_8
@@ -713,7 +859,7 @@ paths:
             type: string
       responses:
         '200':
-          description: ''
+          description: Family member deleted
       security:
         - bearer: []
       tags: *ref_8
@@ -732,6 +878,10 @@ paths:
       responses:
         '201':
           description: Returns the donation reference and provider checkout URL
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DonationCheckoutResponseDto'
       tags: &ref_9
         - donations
     get:
@@ -790,6 +940,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DonationListResponseDto'
       security:
         - bearer: []
       tags: *ref_9
@@ -806,6 +960,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DonationResponseDto'
       tags: *ref_9
   /payments/webhooks/stripe:
     post:
@@ -823,6 +981,14 @@ paths:
       responses:
         '200':
           description: Webhook event accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  received:
+                    type: boolean
+                    example: true
       tags: &ref_10
         - payment-webhooks
   /payments/webhooks/paystack:
@@ -841,6 +1007,14 @@ paths:
       responses:
         '200':
           description: Webhook event accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  received:
+                    type: boolean
+                    example: true
       tags: *ref_10
   /newsletter-subscriptions:
     post:
@@ -856,6 +1030,10 @@ paths:
       responses:
         '201':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscribeResponseDto'
       tags: &ref_11
         - newsletter-subscriptions
   /newsletter-subscriptions/{subscriptionId}:
@@ -871,6 +1049,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnsubscribeResponseDto'
       tags: *ref_11
   /newsletter-subscriptions/mission-fields/{missionFieldId}:
     get:
@@ -902,6 +1084,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsletterSubscriptionListResponseDto'
       security:
         - bearer: []
       tags: *ref_11
@@ -927,6 +1113,10 @@ paths:
       responses:
         '201':
           description: Newsletter created and sent to active subscribers of the missionary’s assigned field
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldNewsletterResponseDto'
       security:
         - bearer: []
       tags:
@@ -946,6 +1136,10 @@ paths:
       responses:
         '201':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaidSubscriptionCheckoutResponseDto'
       tags: &ref_12
         - paid-subscriptions
     get:
@@ -991,6 +1185,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaidSubscriptionListResponseDto'
       security:
         - bearer: []
       tags: *ref_12
@@ -1008,6 +1206,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaidSubscriptionResponseDto'
       tags: *ref_12
   /paid-subscriptions/{reference}/cancel:
     post:
@@ -1021,8 +1223,12 @@ paths:
           schema:
             type: string
       responses:
-        '201':
+        '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaidSubscriptionCancelResponseDto'
       tags: *ref_12
   /reports/overview:
     get:
@@ -1046,6 +1252,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportsOverviewResponseDto'
       security: &ref_13
         - bearer: []
       tags: &ref_14
@@ -1063,6 +1273,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldSummaryResponseDto'
       security: *ref_13
       tags: *ref_14
   /reports/mission-fields/{id}/trends:
@@ -1078,6 +1292,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldTrendsResponseDto'
       security: *ref_13
       tags: *ref_14
   /reports/mission-fields/{missionFieldId}/needs/{needId}:
@@ -1098,6 +1316,10 @@ paths:
       responses:
         '200':
           description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionFieldNeedAnalyticsResponseDto'
       security: *ref_13
       tags: *ref_14
   /uploads/image:
@@ -1249,6 +1471,14 @@ components:
           maxLength: 254
       required:
         - email
+    MessageResponseDto:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Password has been reset successfully.
+      required:
+        - message
     ResetPasswordDto:
       type: object
       properties:
@@ -1264,6 +1494,66 @@ components:
       required:
         - token
         - newPassword
+    UserRoleSummaryDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Super administrator
+      required:
+        - id
+        - name
+    UserResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          example: admin@mivmission.org
+        name:
+          type: string
+          example: Super Admin
+        photoUrl:
+          type: string
+          nullable: true
+          format: url
+        isActive:
+          type: boolean
+          example: true
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserRoleSummaryDto'
+        missionaryId:
+          type: string
+          nullable: true
+          format: uuid
+        familyMemberId:
+          type: string
+          nullable: true
+          format: uuid
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+      required:
+        - id
+        - email
+        - name
+        - photoUrl
+        - isActive
+        - roles
+        - missionaryId
+        - familyMemberId
+        - createdAt
+        - updatedAt
     CreateUserDto:
       type: object
       properties:
@@ -1286,7 +1576,7 @@ components:
           description: Optional profile photo URL for the user.
         roleNames:
           example: &ref_17
-            - Mission field manager
+            - Missionary
           description: Role names returned by GET /roles.
           type: array
           items:
@@ -1342,6 +1632,51 @@ components:
           example: 123e4567-e89b-12d3-a456-426614174001
           format: uuid
           description: Link this account to an existing family member profile.
+    PermissionSummaryDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        method:
+          type: string
+          example: GET
+        path:
+          type: string
+          example: /users
+      required:
+        - id
+        - method
+        - path
+    RoleResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Super administrator
+        isSystem:
+          type: boolean
+          example: false
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/PermissionSummaryDto'
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+      required:
+        - id
+        - name
+        - isSystem
+        - permissions
+        - createdAt
+        - updatedAt
     CreateRoleDto:
       type: object
       properties:
@@ -1369,6 +1704,186 @@ components:
             type: string
       required:
         - permissionCodes
+    DeleteResultDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        deleted:
+          type: boolean
+          example: true
+      required:
+        - id
+        - deleted
+    PermissionResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          example: users.read
+        method:
+          type: string
+          example: GET
+        path:
+          type: string
+          example: /users
+        description:
+          type: string
+          example: List users
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+      required:
+        - id
+        - code
+        - method
+        - path
+        - description
+        - createdAt
+        - updatedAt
+    MissionFieldResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Lagos
+        country:
+          type: string
+          example: Nigeria
+        region:
+          type: string
+          nullable: true
+          example: Lagos State
+        city:
+          type: string
+          nullable: true
+          example: Ikeja
+        population:
+          type: number
+          nullable: true
+          example: 15000000
+        denomination:
+          type: string
+          nullable: true
+          example: Baptist
+        foundedAt:
+          type: string
+          nullable: true
+          format: date
+        status:
+          type: string
+          enum:
+            - planned
+            - planted
+            - active
+          example: active
+        description:
+          type: string
+          nullable: true
+        photoUrls:
+          nullable: true
+          type: array
+          items:
+            type: string
+        verificationStatus:
+          type: string
+          enum:
+            - pending
+            - verified
+            - rejected
+          example: verified
+        verificationNote:
+          type: string
+          nullable: true
+        contactEmail:
+          type: string
+          nullable: true
+          format: email
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+      required:
+        - id
+        - name
+        - country
+        - region
+        - city
+        - population
+        - denomination
+        - foundedAt
+        - status
+        - description
+        - photoUrls
+        - verificationStatus
+        - verificationNote
+        - contactEmail
+        - createdAt
+        - updatedAt
+    MissionFieldListResponseDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MissionFieldResponseDto'
+        total:
+          type: number
+          example: 42
+        page:
+          type: number
+          example: 1
+        limit:
+          type: number
+          example: 20
+      required:
+        - data
+        - total
+        - page
+        - limit
+    MissionaryHistoryItemDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        missionaryId:
+          type: string
+          nullable: true
+          format: uuid
+        missionaryName:
+          type: string
+          example: Jane Doe
+        startedAt:
+          type: string
+          nullable: true
+          format: date
+        endedAt:
+          type: string
+          nullable: true
+          format: date
+        isCurrent:
+          type: boolean
+          example: true
+      required:
+        - id
+        - missionaryId
+        - missionaryName
+        - startedAt
+        - endedAt
+        - isCurrent
     CreateMissionFieldDto:
       type: object
       properties:
@@ -1472,6 +1987,82 @@ components:
           example: Supporting documents reviewed
       required:
         - status
+    MissionFieldNeedResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        missionFieldId:
+          type: string
+          format: uuid
+          description: Parent mission field id
+        type:
+          type: string
+          enum:
+            - building
+            - water
+            - medical
+            - education
+            - food
+            - transport
+            - equipment
+            - other
+          example: water
+        description:
+          type: string
+          example: Clean water borehole
+        targetAmount:
+          type: string
+          example: '50000.00'
+          description: Decimal amount serialized as a string
+        amountRaised:
+          type: string
+          example: '12500.00'
+        priority:
+          type: number
+          example: 3
+        attachmentUrls:
+          nullable: true
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum:
+            - open
+            - fulfilled
+          example: open
+        verificationStatus:
+          type: string
+          enum:
+            - pending
+            - verified
+            - rejected
+          example: pending
+        verificationNote:
+          type: string
+          nullable: true
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+      required:
+        - id
+        - missionFieldId
+        - type
+        - description
+        - targetAmount
+        - amountRaised
+        - priority
+        - attachmentUrls
+        - status
+        - verificationStatus
+        - verificationNote
+        - createdAt
+        - updatedAt
     CreateMissionFieldNeedDto:
       type: object
       properties:
@@ -1541,6 +2132,136 @@ components:
           type: array
           items:
             type: string
+    FamilyMemberResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        fullName:
+          type: string
+          example: Jane Doe
+        relationship:
+          type: string
+          enum:
+            - spouse
+            - child
+            - other
+          example: spouse
+        dateOfBirth:
+          type: string
+          nullable: true
+          format: date
+        photoUrl:
+          type: string
+          nullable: true
+          format: url
+        missionaryId:
+          type: string
+          format: uuid
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+      required:
+        - id
+        - fullName
+        - relationship
+        - dateOfBirth
+        - photoUrl
+        - missionaryId
+        - createdAt
+        - updatedAt
+    MissionaryResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        fullName:
+          type: string
+          example: Jane Doe
+        bio:
+          type: string
+          nullable: true
+        photoUrl:
+          type: string
+          nullable: true
+          format: url
+        email:
+          type: string
+          nullable: true
+          format: email
+        phone:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum:
+            - active
+            - furlough
+            - retired
+          example: active
+        assignedAt:
+          type: string
+          nullable: true
+          format: date
+        missionFieldId:
+          type: string
+          nullable: true
+          format: uuid
+        missionField:
+          nullable: true
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/MissionFieldResponseDto'
+        familyMembers:
+          type: array
+          items:
+            $ref: '#/components/schemas/FamilyMemberResponseDto'
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+      required:
+        - id
+        - fullName
+        - bio
+        - photoUrl
+        - email
+        - phone
+        - status
+        - assignedAt
+        - missionFieldId
+        - missionField
+        - familyMembers
+        - createdAt
+        - updatedAt
+    MissionaryListResponseDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MissionaryResponseDto'
+        total:
+          type: number
+          example: 42
+        page:
+          type: number
+          example: 1
+        limit:
+          type: number
+          example: 20
+      required:
+        - data
+        - total
+        - page
+        - limit
     MissionarySignupDto:
       type: object
       properties:
@@ -1607,6 +2328,61 @@ components:
           example: 123e4567-e89b-12d3-a456-426614174000
           format: uuid
           nullable: true
+    AssignmentAdministratorDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Admin User
+        email:
+          type: string
+          example: admin@mivmission.org
+        roles:
+          example:
+            - Super administrator
+          type: array
+          items:
+            type: string
+      required:
+        - name
+        - email
+        - roles
+    AssignmentNotificationDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: jane@example.com
+        name:
+          type: string
+          example: Jane Doe
+        missionField:
+          $ref: '#/components/schemas/MissionFieldResponseDto'
+        assignedAt:
+          type: string
+          format: date
+        administrator:
+          $ref: '#/components/schemas/AssignmentAdministratorDto'
+      required:
+        - email
+        - name
+        - missionField
+        - assignedAt
+        - administrator
+    MissionaryUpdateResponseDto:
+      type: object
+      properties:
+        missionary:
+          $ref: '#/components/schemas/MissionaryResponseDto'
+        assignmentNotification:
+          nullable: true
+          description: Present only when the mission field assignment changed and a notification was queued
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/AssignmentNotificationDto'
+      required:
+        - missionary
+        - assignmentNotification
     AssignMissionFieldDto:
       type: object
       properties:
@@ -1706,6 +2482,115 @@ components:
         - currency
         - missionFieldId
         - provider
+    DonationCheckoutResponseDto:
+      type: object
+      properties:
+        reference:
+          type: string
+          example: MIV-1A2B3C4D
+        checkoutUrl:
+          type: string
+          example: https://checkout.stripe.com/c/pay/cs_test_...
+          format: url
+        status:
+          type: string
+          enum:
+            - pending
+            - successful
+            - failed
+            - refunded
+          example: pending
+      required:
+        - reference
+        - checkoutUrl
+        - status
+    DonationResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        reference:
+          type: string
+          example: MIV-1A2B3C4D
+        donorName:
+          type: string
+          example: Jane Doe
+        donorEmail:
+          type: string
+          example: jane@example.com
+        amount:
+          type: string
+          example: '50.00'
+          description: Decimal amount serialized as a string
+        currency:
+          type: string
+          example: USD
+        missionFieldId:
+          type: string
+          format: uuid
+        missionFieldNeedId:
+          type: string
+          nullable: true
+          format: uuid
+        provider:
+          type: string
+          enum:
+            - stripe
+            - paystack
+          example: stripe
+        providerReference:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum:
+            - pending
+            - successful
+            - failed
+            - refunded
+          example: pending
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+      required:
+        - id
+        - reference
+        - donorName
+        - donorEmail
+        - amount
+        - currency
+        - missionFieldId
+        - missionFieldNeedId
+        - provider
+        - providerReference
+        - status
+        - createdAt
+        - updatedAt
+    DonationListResponseDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DonationResponseDto'
+        total:
+          type: number
+          example: 42
+        page:
+          type: number
+          example: 1
+        limit:
+          type: number
+          example: 20
+      required:
+        - data
+        - total
+        - page
+        - limit
     CreateNewsletterSubscriptionDto:
       type: object
       properties:
@@ -1726,6 +2611,75 @@ components:
         - email
         - missionFieldId
         - consent
+    SubscribeResponseDto:
+      type: object
+      properties:
+        subscriptionId:
+          type: string
+          format: uuid
+        email:
+          type: string
+          example: jane@example.com
+        missionFieldId:
+          type: string
+          format: uuid
+        subscribed:
+          type: boolean
+          example: true
+      required:
+        - subscriptionId
+        - email
+        - missionFieldId
+        - subscribed
+    UnsubscribeResponseDto:
+      type: object
+      properties:
+        unsubscribed:
+          type: boolean
+          example: true
+      required:
+        - unsubscribed
+    NewsletterSubscriptionItemDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          example: jane@example.com
+        consentedAt:
+          format: date-time
+          type: string
+        createdAt:
+          format: date-time
+          type: string
+      required:
+        - id
+        - email
+        - consentedAt
+        - createdAt
+    NewsletterSubscriptionListResponseDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/NewsletterSubscriptionItemDto'
+        total:
+          type: number
+          example: 42
+        page:
+          type: number
+          example: 1
+        limit:
+          type: number
+          example: 20
+      required:
+        - data
+        - total
+        - page
+        - limit
     CreateMissionFieldNewsletterDto:
       type: object
       properties:
@@ -1743,6 +2697,49 @@ components:
       required:
         - title
         - content
+    MissionFieldNewsletterResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        missionFieldId:
+          type: string
+          format: uuid
+        missionaryId:
+          type: string
+          nullable: true
+          format: uuid
+        title:
+          type: string
+          example: Harvest Thanksgiving
+        coverImageUrl:
+          type: string
+          nullable: true
+          format: url
+        recipientCount:
+          type: number
+          example: 120
+        sentCount:
+          type: number
+          example: 118
+        failedCount:
+          type: number
+          example: 2
+        sentAt:
+          type: string
+          nullable: true
+          format: date-time
+      required:
+        - id
+        - missionFieldId
+        - missionaryId
+        - title
+        - coverImageUrl
+        - recipientCount
+        - sentCount
+        - failedCount
+        - sentAt
     CreatePaidSubscriptionDto:
       type: object
       properties:
@@ -1792,6 +2789,528 @@ components:
         - currency
         - interval
         - provider
+    PaidSubscriptionCheckoutResponseDto:
+      type: object
+      properties:
+        reference:
+          type: string
+          example: MIV-SUB-1A2B3C4D
+        checkoutUrl:
+          type: string
+          example: https://checkout.stripe.com/c/pay/cs_test_...
+          format: url
+        status:
+          type: string
+          enum:
+            - pending
+            - active
+            - past_due
+            - cancelled
+          example: pending
+      required:
+        - reference
+        - checkoutUrl
+        - status
+    PaidSubscriptionResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        reference:
+          type: string
+          example: MIV-SUB-1A2B3C4D
+        donorName:
+          type: string
+          example: Jane Doe
+        donorEmail:
+          type: string
+          example: jane@example.com
+        provider:
+          type: string
+          enum:
+            - stripe
+            - paystack
+          example: stripe
+        providerSubscriptionId:
+          type: string
+          nullable: true
+        providerCustomerId:
+          type: string
+          nullable: true
+        amount:
+          type: string
+          example: '30.00'
+          description: Decimal amount serialized as a string
+        currency:
+          type: string
+          example: USD
+        interval:
+          type: string
+          enum:
+            - weekly
+            - monthly
+            - quarterly
+            - yearly
+          example: monthly
+        missionFieldId:
+          type: string
+          format: uuid
+        missionFieldNeedId:
+          type: string
+          nullable: true
+          format: uuid
+        status:
+          type: string
+          enum:
+            - pending
+            - active
+            - past_due
+            - cancelled
+          example: active
+        currentPeriodStart:
+          type: string
+          nullable: true
+          format: date-time
+        currentPeriodEnd:
+          type: string
+          nullable: true
+          format: date-time
+        cancelledAt:
+          type: string
+          nullable: true
+          format: date-time
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+      required:
+        - id
+        - reference
+        - donorName
+        - donorEmail
+        - provider
+        - providerSubscriptionId
+        - providerCustomerId
+        - amount
+        - currency
+        - interval
+        - missionFieldId
+        - missionFieldNeedId
+        - status
+        - currentPeriodStart
+        - currentPeriodEnd
+        - cancelledAt
+        - createdAt
+        - updatedAt
+    PaidSubscriptionCancelResponseDto:
+      type: object
+      properties:
+        cancelled:
+          type: boolean
+          example: true
+      required:
+        - cancelled
+    PaidSubscriptionListResponseDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaidSubscriptionResponseDto'
+        total:
+          type: number
+          example: 42
+        page:
+          type: number
+          example: 1
+        limit:
+          type: number
+          example: 20
+      required:
+        - data
+        - total
+        - page
+        - limit
+    MissionFieldTotalDto:
+      type: object
+      properties:
+        missionFieldId:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Lagos
+        total:
+          type: number
+          example: 12500.5
+      required:
+        - missionFieldId
+        - name
+        - total
+    MissionFieldNeedTotalDto:
+      type: object
+      properties:
+        missionFieldNeedId:
+          type: string
+          format: uuid
+        description:
+          type: string
+          example: Clean water borehole
+        total:
+          type: number
+          example: 8000
+      required:
+        - missionFieldNeedId
+        - description
+        - total
+    SubscriptionStatusCountsDto:
+      type: object
+      properties:
+        pending:
+          type: number
+          example: 0
+        active:
+          type: number
+          example: 12
+        past_due:
+          type: number
+          example: 1
+        cancelled:
+          type: number
+          example: 3
+      required:
+        - pending
+        - active
+        - past_due
+        - cancelled
+    SubscriptionByMissionFieldDto:
+      type: object
+      properties:
+        missionFieldId:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Lagos
+        activeCount:
+          type: number
+          example: 8
+        monthlyRecurringAmount:
+          type: number
+          example: 900
+      required:
+        - missionFieldId
+        - name
+        - activeCount
+        - monthlyRecurringAmount
+    SubscriptionByNeedDto:
+      type: object
+      properties:
+        missionFieldNeedId:
+          type: string
+          format: uuid
+        missionFieldId:
+          type: string
+          format: uuid
+        description:
+          type: string
+          example: Clean water borehole
+        activeCount:
+          type: number
+          example: 5
+        monthlyRecurringAmount:
+          type: number
+          example: 600
+      required:
+        - missionFieldNeedId
+        - missionFieldId
+        - description
+        - activeCount
+        - monthlyRecurringAmount
+    OverviewSubscriptionsDto:
+      type: object
+      properties:
+        total:
+          type: number
+          example: 16
+          description: Total subscriptions in scope
+        byStatus:
+          $ref: '#/components/schemas/SubscriptionStatusCountsDto'
+        activeCount:
+          type: number
+          example: 12
+        pastDueCount:
+          type: number
+          example: 1
+        monthlyRecurringAmount:
+          type: number
+          example: 1450.5
+          description: Sum of active subscriptions normalized to a monthly amount
+        byMissionField:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubscriptionByMissionFieldDto'
+        byMissionFieldNeed:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubscriptionByNeedDto'
+      required:
+        - total
+        - byStatus
+        - activeCount
+        - pastDueCount
+        - monthlyRecurringAmount
+        - byMissionField
+        - byMissionFieldNeed
+    ReportsOverviewResponseDto:
+      type: object
+      properties:
+        totalRaised:
+          type: number
+          example: 45230.75
+          description: Total successful donations
+        donationCount:
+          type: number
+          example: 312
+        topMissionFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/MissionFieldTotalDto'
+        byCountry:
+          type: object
+          example:
+            Nigeria: 30000
+            Ghana: 15000
+          description: Total raised grouped by mission field country
+        topMissionFieldNeeds:
+          type: array
+          items:
+            $ref: '#/components/schemas/MissionFieldNeedTotalDto'
+        subscriptions:
+          $ref: '#/components/schemas/OverviewSubscriptionsDto'
+      required:
+        - totalRaised
+        - donationCount
+        - topMissionFields
+        - byCountry
+        - topMissionFieldNeeds
+        - subscriptions
+    SubscriptionBreakdownDto:
+      type: object
+      properties:
+        total:
+          type: number
+          example: 16
+          description: Total subscriptions in scope
+        byStatus:
+          $ref: '#/components/schemas/SubscriptionStatusCountsDto'
+        activeCount:
+          type: number
+          example: 12
+        pastDueCount:
+          type: number
+          example: 1
+        monthlyRecurringAmount:
+          type: number
+          example: 1450.5
+          description: Sum of active subscriptions normalized to a monthly amount
+      required:
+        - total
+        - byStatus
+        - activeCount
+        - pastDueCount
+        - monthlyRecurringAmount
+    NeedSummaryDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        description:
+          type: string
+          example: Clean water borehole
+        type:
+          type: string
+          enum:
+            - building
+            - water
+            - medical
+            - education
+            - food
+            - transport
+            - equipment
+            - other
+          example: water
+        targetAmount:
+          type: number
+          example: 50000
+        amountRaised:
+          type: number
+          example: 12500
+        status:
+          type: string
+          enum:
+            - open
+            - fulfilled
+          example: open
+        verificationStatus:
+          type: string
+          enum:
+            - pending
+            - verified
+            - rejected
+          example: verified
+        donationCount:
+          type: number
+          example: 24
+        subscriptions:
+          $ref: '#/components/schemas/SubscriptionBreakdownDto'
+      required:
+        - id
+        - description
+        - type
+        - targetAmount
+        - amountRaised
+        - status
+        - verificationStatus
+        - donationCount
+        - subscriptions
+    MissionFieldSummaryResponseDto:
+      type: object
+      properties:
+        missionFieldId:
+          type: string
+          format: uuid
+        missionFieldName:
+          type: string
+          example: Lagos
+        totalRaised:
+          type: number
+          example: 12500.5
+        donationCount:
+          type: number
+          example: 87
+        needs:
+          type: array
+          items:
+            $ref: '#/components/schemas/NeedSummaryDto'
+        subscriptions:
+          $ref: '#/components/schemas/SubscriptionBreakdownDto'
+      required:
+        - missionFieldId
+        - missionFieldName
+        - totalRaised
+        - donationCount
+        - needs
+        - subscriptions
+    MonthlyTotalDto:
+      type: object
+      properties:
+        month:
+          type: string
+          example: 2026-01
+          description: Year-month bucket
+        total:
+          type: number
+          example: 1200.5
+      required:
+        - month
+        - total
+    MissionFieldTrendsResponseDto:
+      type: object
+      properties:
+        missionFieldId:
+          type: string
+          format: uuid
+        series:
+          type: array
+          items:
+            $ref: '#/components/schemas/MonthlyTotalDto'
+      required:
+        - missionFieldId
+        - series
+    MissionFieldNeedInfoDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        description:
+          type: string
+          example: Clean water borehole
+        type:
+          type: string
+          enum:
+            - building
+            - water
+            - medical
+            - education
+            - food
+            - transport
+            - equipment
+            - other
+          example: water
+        targetAmount:
+          type: number
+          example: 50000
+        amountRaised:
+          type: number
+          example: 12500
+        status:
+          type: string
+          enum:
+            - open
+            - fulfilled
+          example: open
+        verificationStatus:
+          type: string
+          enum:
+            - pending
+            - verified
+            - rejected
+          example: verified
+      required:
+        - id
+        - description
+        - type
+        - targetAmount
+        - amountRaised
+        - status
+        - verificationStatus
+    MissionFieldNeedAnalyticsResponseDto:
+      type: object
+      properties:
+        missionFieldId:
+          type: string
+          format: uuid
+        missionFieldNeedId:
+          type: string
+          format: uuid
+        need:
+          $ref: '#/components/schemas/MissionFieldNeedInfoDto'
+        totalRaised:
+          type: number
+          example: 8000
+        donationCount:
+          type: number
+          example: 42
+        series:
+          type: array
+          items:
+            $ref: '#/components/schemas/MonthlyTotalDto'
+        subscriptions:
+          $ref: '#/components/schemas/SubscriptionBreakdownDto'
+      required:
+        - missionFieldId
+        - missionFieldNeedId
+        - need
+        - totalRaised
+        - donationCount
+        - series
+        - subscriptions
     UploadResponseDto:
       type: object
       properties:
