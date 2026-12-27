@@ -13,6 +13,7 @@ export interface EmailMessage {
   subject: string;
   html: string;
   text?: string;
+  replyTo?: string;
 }
 
 export interface EmailDeliverySummary {
@@ -176,6 +177,40 @@ export class NotificationsService {
       subject: 'Your donation could not be completed',
       text: `Dear ${donation.donorName},\n\nYour donation attempt (reference: ${donation.reference}) was not completed. Please try again.`,
       html: `<p>Dear ${safeName},</p><p>Your donation attempt (reference: ${safeReference}) was not completed. Please try again.</p>`,
+    });
+  }
+
+  async sendContactMessage(details: {
+    fullName: string;
+    email: string;
+    phoneNumber?: string;
+    subject: string;
+    message: string;
+  }): Promise<void> {
+    this.assertEmailDeliveryConfigured();
+    const adminEmail =
+      this.configService.get<string>('ADMIN_EMAIL') ||
+      this.configService.get<string>('MAIL_FROM') ||
+      'admin@mivmission.org';
+    const safeName = this.escapeHtml(details.fullName);
+    const safeEmail = this.escapeHtml(details.email);
+    const safePhone = details.phoneNumber
+      ? this.escapeHtml(details.phoneNumber)
+      : undefined;
+    const safeSubject = this.escapeHtml(details.subject);
+    const safeMessage = this.escapeHtml(details.message);
+    const subject = `[Contact] ${details.subject}`.replace(/[\r\n]+/g, ' ');
+    const phoneLine = safePhone ? `\nPhone: ${details.phoneNumber}` : '';
+    const phoneHtml = safePhone
+      ? `<li><strong>Phone:</strong> ${safePhone}</li>`
+      : '';
+
+    await this.send({
+      to: adminEmail,
+      replyTo: details.email,
+      subject,
+      text: `New message from the website contact form.\n\nName: ${details.fullName}\nEmail: ${details.email}${phoneLine}\nSubject: ${details.subject}\n\n${details.message}`,
+      html: `<h3>New message from the website contact form</h3><ul><li><strong>Name:</strong> ${safeName}</li><li><strong>Email:</strong> ${safeEmail}</li>${phoneHtml}<li><strong>Subject:</strong> ${safeSubject}</li></ul><p>${safeMessage.replace(/\n/g, '<br>')}</p>`,
     });
   }
 
