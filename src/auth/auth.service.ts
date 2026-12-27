@@ -1,6 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from '../users/users.service';
+import { AuthResponseDto } from './dto/auth-response.dto';
 import { LoginDto } from './dto/login.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import type { MissionarySignupDto } from './dto/missionary-signup.dto';
@@ -15,7 +16,7 @@ export class AuthService {
     private readonly passwordResetService: PasswordResetService,
   ) {}
 
-  async login(dto: LoginDto) {
+  async login(dto: LoginDto): Promise<AuthResponseDto> {
     const user = await this.usersService.validateCredentials(
       dto.email,
       dto.password,
@@ -40,7 +41,7 @@ export class AuthService {
     };
   }
 
-  async registerMissionary(dto: MissionarySignupDto) {
+  async registerMissionary(dto: MissionarySignupDto): Promise<AuthResponseDto> {
     const user = await this.usersService.registerMissionary(dto);
     const accessToken = await this.jwtService.signAsync({
       sub: user.id,
