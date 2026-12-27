@@ -81,6 +81,7 @@ export const OPERATION_IDS: Record<string, string> = {
     'getMissionFieldNeedAnalytics',
   'POST /uploads/image': 'uploadImage',
   'POST /uploads/video': 'uploadVideo',
+  'POST /messages': 'sendMessage',
 };
 
 interface OperationLike {
