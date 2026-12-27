@@ -2,8 +2,9 @@ openapi: 3.0.0
 paths:
   /auth/login:
     post:
-      description: POST /auth/login
+      description: Authenticate a user and return a JWT access token
       operationId: login
+      summary: Authenticate a user and return a JWT access token
       parameters: []
       requestBody:
         required: true
@@ -13,7 +14,13 @@ paths:
               $ref: '#/components/schemas/LoginDto'
       responses:
         '201':
-          description: ''
+          description: Authenticated user details and JWT Bearer access token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponseDto'
+        '401':
+          description: Invalid credentials
       tags: &ref_0
         - auth
   /auth/forgot-password:
@@ -559,7 +566,11 @@ paths:
               $ref: '#/components/schemas/MissionarySignupDto'
       responses:
         '201':
-          description: ''
+          description: Missionary profile and user account created with JWT access token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponseDto'
       tags: *ref_7
   /missionaries/{id}:
     get:
@@ -1175,6 +1186,60 @@ components:
       required:
         - email
         - password
+    AuthRoleDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Super administrator
+      required:
+        - name
+    AuthUserDto:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+        email:
+          type: string
+          example: admin@mivmission.org
+        name:
+          type: string
+          example: Super Admin
+        photoUrl:
+          type: string
+          nullable: true
+          format: url
+          example: https://example.com/profile.jpg
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuthRoleDto'
+        missionaryId:
+          type: string
+          nullable: true
+          format: uuid
+          example: 123e4567-e89b-12d3-a456-426614174001
+      required:
+        - id
+        - email
+        - name
+        - photoUrl
+        - roles
+        - missionaryId
+    AuthResponseDto:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+          description: JWT Bearer access token.
+        user:
+          $ref: '#/components/schemas/AuthUserDto'
+      required:
+        - accessToken
+        - user
     ForgotPasswordDto:
       type: object
       properties:
