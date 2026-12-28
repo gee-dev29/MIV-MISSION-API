@@ -17,9 +17,6 @@ export class FamilyMemberResponseDto {
   @ApiProperty({ type: String, nullable: true, format: 'url' })
   photoUrl!: string | null;
 
-  @ApiProperty({ format: 'uuid' })
-  missionaryId!: string;
-
   @ApiProperty({ format: 'date-time' })
   createdAt!: Date;
 
