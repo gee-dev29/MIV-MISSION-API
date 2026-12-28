@@ -27,12 +27,6 @@ export class UserResponseDto {
   @ApiProperty({ type: [UserRoleSummaryDto] })
   roles!: UserRoleSummaryDto[];
 
-  @ApiProperty({ type: String, nullable: true, format: 'uuid' })
-  missionaryId!: string | null;
-
-  @ApiProperty({ type: String, nullable: true, format: 'uuid' })
-  familyMemberId!: string | null;
-
   @ApiProperty({ format: 'date-time' })
   createdAt!: Date;
 
