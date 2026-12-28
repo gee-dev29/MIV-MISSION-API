@@ -1,3 +1,4 @@
+import { Exclude } from 'class-transformer';
 import {
   Column,
   CreateDateColumn,
@@ -15,6 +16,7 @@ export class PasswordResetToken {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
+  @Exclude()
   @Column({ type: 'uuid' })
   userId!: string;
 
@@ -22,6 +24,7 @@ export class PasswordResetToken {
   @JoinColumn({ name: 'userId' })
   user!: User;
 
+  @Exclude()
   @Column({ unique: true, length: 64 })
   tokenHash!: string;
 
