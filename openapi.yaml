@@ -3469,6 +3469,10 @@ components:
     UploadResponseDto:
       type: object
       properties:
+        message:
+          type: string
+          example: Image uploaded successfully.
+          description: Human-readable result message for the client.
         url:
           type: string
           example: http://localhost:9000/miv-mission-uploads/images/550e8400-e29b-41d4-a716-446655440000.jpg
@@ -3487,6 +3491,7 @@ components:
           example: 204800
           description: File size in bytes.
       required:
+        - message
         - url
         - key
         - mimeType
