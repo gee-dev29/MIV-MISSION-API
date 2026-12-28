@@ -106,6 +106,7 @@ export class PaidSubscriptionsService {
   async findByReference(reference: string): Promise<PaidSubscription> {
     const subscription = await this.subscriptionsRepository.findOne({
       where: { reference },
+      relations: { missionField: true, missionFieldNeed: true },
     });
     if (!subscription) throw new NotFoundException('Subscription not found');
     return subscription;
@@ -140,6 +141,7 @@ export class PaidSubscriptionsService {
       skip: (page - 1) * limit,
       take: limit,
       order: { createdAt: 'DESC' },
+      relations: { missionField: true, missionFieldNeed: true },
     });
     return { data, total, page, limit };
   }
