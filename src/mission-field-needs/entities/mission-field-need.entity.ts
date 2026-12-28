@@ -51,6 +51,9 @@ export class MissionFieldNeed {
   @Column({ type: 'decimal', precision: 14, scale: 2 })
   targetAmount!: number;
 
+  @Column({ type: 'decimal', precision: 14, scale: 2, nullable: true })
+  cost!: number | null;
+
   @Column({ type: 'decimal', precision: 14, scale: 2, default: 0 })
   amountRaised!: number;
 
