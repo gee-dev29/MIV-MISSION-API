@@ -1,8 +1,10 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   DonationStatus,
   PaymentProviderName,
 } from '../../common/enums/donation-status.enum';
+import { MissionFieldResponseDto } from '../../mission-fields/dto/mission-field-response.dto';
+import { MissionFieldNeedResponseDto } from '../../mission-field-needs/dto/mission-field-need-response.dto';
 
 export class DonationResponseDto {
   @ApiProperty({ format: 'uuid' })
@@ -27,11 +29,11 @@ export class DonationResponseDto {
   @ApiProperty({ example: 'USD' })
   currency!: string;
 
-  @ApiProperty({ format: 'uuid' })
-  missionFieldId!: string;
+  @ApiPropertyOptional({ type: MissionFieldResponseDto })
+  missionField?: MissionFieldResponseDto;
 
-  @ApiProperty({ type: String, nullable: true, format: 'uuid' })
-  missionFieldNeedId!: string | null;
+  @ApiPropertyOptional({ type: MissionFieldNeedResponseDto })
+  missionFieldNeed?: MissionFieldNeedResponseDto | null;
 
   @ApiProperty({
     enum: PaymentProviderName,
