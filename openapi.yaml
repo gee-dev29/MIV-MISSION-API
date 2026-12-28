@@ -615,6 +615,27 @@ paths:
       security:
         - bearer: []
       tags: *ref_6
+  /mission-field-needs/batch:
+    post:
+      description: POST /mission-field-needs/batch
+      operationId: createMissionFieldNeedBatch
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateNeedBatchDto'
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateNeedBatchResponseDto'
+      security:
+        - bearer: []
+      tags: *ref_6
   /mission-field-needs/{id}/verify:
     patch:
       description: PATCH /mission-field-needs/{id}/verify
@@ -1380,6 +1401,26 @@ paths:
                 $ref: '#/components/schemas/UploadResponseDto'
       security: *ref_15
       tags: *ref_16
+  /files/{bucket}/{folder}/{name}:
+    get:
+      description: GET /files/{bucket}/{folder}/{name}
+      operationId: viewFile
+      parameters:
+        - name: folder
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: name
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Files
   /messages:
     post:
       description: Public endpoint. Accepts a contact form submission and emails it to the admin address. No authentication required.
@@ -2040,6 +2081,11 @@ components:
         amountRaised:
           type: string
           example: '12500.00'
+        cost:
+          type: string
+          nullable: true
+          example: '4500.00'
+          description: Estimated cost of the need; decimal serialized as a string
         priority:
           type: number
           example: 3
@@ -2077,6 +2123,7 @@ components:
         - description
         - targetAmount
         - amountRaised
+        - cost
         - priority
         - attachmentUrls
         - status
@@ -2111,6 +2158,11 @@ components:
           type: number
           example: 5000
           minimum: 0
+        cost:
+          type: number
+          example: 4500
+          minimum: 0
+          description: Estimated cost of fulfilling this need.
         priority:
           type: number
           example: 2
@@ -2128,6 +2180,83 @@ components:
         - type
         - description
         - targetAmount
+    CreateNeedBatchItemDto:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - building
+            - water
+            - medical
+            - education
+            - food
+            - transport
+            - equipment
+            - other
+          example: water
+        description:
+          type: string
+          example: Provide a clean water well for the community
+        cost:
+          type: number
+          example: 4500
+          minimum: 0
+          description: Estimated cost of fulfilling this need.
+        targetAmount:
+          type: number
+          example: 5000
+          minimum: 0
+          description: Fundraising goal for this need. Defaults to the cost when omitted.
+        priority:
+          type: number
+          example: 2
+          minimum: 1
+          maximum: 5
+        attachmentUrls:
+          minItems: 1
+          example:
+            - https://example.com/need-photo.jpg
+          description: At least one image or video URL showing the need.
+          type: array
+          items:
+            type: string
+      required:
+        - type
+        - description
+        - cost
+        - attachmentUrls
+    CreateNeedBatchDto:
+      type: object
+      properties:
+        missionFieldId:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174000
+          format: uuid
+          description: The mission field currently assigned to the authenticated missionary.
+        needs:
+          minItems: 1
+          maxItems: 20
+          type: array
+          items:
+            $ref: '#/components/schemas/CreateNeedBatchItemDto'
+      required:
+        - missionFieldId
+        - needs
+    CreateNeedBatchResponseDto:
+      type: object
+      properties:
+        needs:
+          type: array
+          items:
+            $ref: '#/components/schemas/MissionFieldNeedResponseDto'
+        totalCost:
+          type: string
+          example: '13500.00'
+          description: Sum of all need costs in the batch; decimal serialized as a string
+      required:
+        - needs
+        - totalCost
     UpdateMissionFieldNeedDto:
       type: object
       properties:
@@ -2142,6 +2271,11 @@ components:
           type: number
           example: 5000
           minimum: 0
+        cost:
+          type: number
+          example: 4500
+          minimum: 0
+          description: Estimated cost of fulfilling this need.
         priority:
           type: number
           example: 2
