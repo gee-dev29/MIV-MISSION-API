@@ -36,7 +36,6 @@ export class AuthService {
         name: user.name,
         photoUrl: user.photoUrl ?? null,
         roles: user.roles.map(({ name }) => ({ name })),
-        missionaryId: user.missionaryId,
       },
     };
   }
@@ -56,7 +55,6 @@ export class AuthService {
         name: user.name,
         photoUrl: user.photoUrl ?? null,
         roles: user.roles.map(({ name }) => ({ name })),
-        missionaryId: user.missionaryId,
       },
     };
   }
