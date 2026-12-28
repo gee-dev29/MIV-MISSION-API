@@ -213,7 +213,7 @@ export class UsersService {
       response.name,
       response.roles.map(({ name }) => name),
     );
-    return response;
+    return { ...response, missionaryId: user.missionaryId };
   }
 
   async update(id: string, dto: UpdateUserDto) {
@@ -308,8 +308,6 @@ export class UsersService {
         id,
         name,
       })),
-      missionaryId: user.missionaryId,
-      familyMemberId: user.familyMemberId,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     };
