@@ -1,9 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   PaymentProviderName,
   SubscriptionStatus,
 } from '../../common/enums/donation-status.enum';
 import { SubscriptionBillingInterval } from '../entities/paid-subscription.entity';
+import { MissionFieldResponseDto } from '../../mission-fields/dto/mission-field-response.dto';
+import { MissionFieldNeedResponseDto } from '../../mission-field-needs/dto/mission-field-need-response.dto';
 
 export class PaidSubscriptionResponseDto {
   @ApiProperty({ format: 'uuid' })
@@ -24,11 +26,11 @@ export class PaidSubscriptionResponseDto {
   })
   provider!: PaymentProviderName;
 
-  @ApiProperty({ type: String, nullable: true })
-  providerSubscriptionId!: string | null;
+  @ApiPropertyOptional({ type: MissionFieldResponseDto })
+  missionField?: MissionFieldResponseDto;
 
-  @ApiProperty({ type: String, nullable: true })
-  providerCustomerId!: string | null;
+  @ApiPropertyOptional({ type: MissionFieldNeedResponseDto })
+  missionFieldNeed?: MissionFieldNeedResponseDto | null;
 
   @ApiProperty({
     type: String,
@@ -45,12 +47,6 @@ export class PaidSubscriptionResponseDto {
     example: SubscriptionBillingInterval.MONTHLY,
   })
   interval!: SubscriptionBillingInterval;
-
-  @ApiProperty({ format: 'uuid' })
-  missionFieldId!: string;
-
-  @ApiProperty({ type: String, nullable: true, format: 'uuid' })
-  missionFieldNeedId!: string | null;
 
   @ApiProperty({ enum: SubscriptionStatus, example: SubscriptionStatus.ACTIVE })
   status!: SubscriptionStatus;
