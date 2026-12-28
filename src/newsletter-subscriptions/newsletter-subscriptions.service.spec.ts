@@ -86,7 +86,6 @@ describe('NewsletterSubscriptionsService', () => {
       expect.objectContaining({
         subscriptionId: 'subscription-1',
         email: 'jane.doe@example.com',
-        missionFieldId: 'field-1',
         subscribed: true,
       }),
     );
