@@ -106,7 +106,6 @@ export class MissionFieldsService {
 
     return postings.map((posting) => ({
       id: posting.id,
-      missionaryId: posting.missionaryId,
       missionaryName: posting.missionaryName,
       startedAt: posting.startedAt,
       endedAt: posting.endedAt,
