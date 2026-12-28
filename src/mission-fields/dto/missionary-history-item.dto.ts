@@ -4,9 +4,6 @@ export class MissionaryHistoryItemDto {
   @ApiProperty({ format: 'uuid' })
   id!: string;
 
-  @ApiProperty({ type: String, nullable: true, format: 'uuid' })
-  missionaryId!: string | null;
-
   @ApiProperty({ example: 'Jane Doe' })
   missionaryName!: string;
 
