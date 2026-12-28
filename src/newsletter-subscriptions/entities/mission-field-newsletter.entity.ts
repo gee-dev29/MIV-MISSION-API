@@ -1,3 +1,4 @@
+import { Exclude } from 'class-transformer';
 import {
   Column,
   CreateDateColumn,
@@ -25,6 +26,7 @@ export class MissionFieldNewsletter {
   @JoinColumn({ name: 'missionFieldId' })
   missionField!: MissionField;
 
+  @Exclude()
   @Column({ type: 'uuid' })
   missionFieldId!: string;
 
@@ -32,6 +34,7 @@ export class MissionFieldNewsletter {
   @JoinColumn({ name: 'missionaryId' })
   missionary!: Missionary | null;
 
+  @Exclude()
   @Column({ type: 'uuid', nullable: true })
   missionaryId!: string | null;
 
@@ -39,6 +42,7 @@ export class MissionFieldNewsletter {
   @JoinColumn({ name: 'createdByUserId' })
   createdBy!: User | null;
 
+  @Exclude()
   @Column({ type: 'uuid', nullable: true })
   createdByUserId!: string | null;
 
