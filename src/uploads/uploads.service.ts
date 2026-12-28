@@ -71,6 +71,7 @@ export class UploadsService {
     });
 
     return {
+      message: `${folder === 'images' ? 'Image' : 'Video'} uploaded successfully.`,
       url: this.buildPublicUrl(config, key),
       key,
       mimeType: file.mimetype,
