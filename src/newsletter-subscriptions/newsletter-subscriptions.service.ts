@@ -54,7 +54,6 @@ export class NewsletterSubscriptionsService {
     return {
       subscriptionId: subscription.id,
       email,
-      missionFieldId: dto.missionFieldId,
       subscribed: true,
     };
   }
