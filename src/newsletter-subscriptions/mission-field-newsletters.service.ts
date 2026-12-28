@@ -113,8 +113,6 @@ export class MissionFieldNewslettersService {
 
     return {
       id: newsletter.id,
-      missionFieldId,
-      missionaryId: missionary.id,
       title: newsletter.title,
       coverImageUrl: newsletter.coverImageUrl,
       recipientCount: newsletter.recipientCount,
