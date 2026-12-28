@@ -7,13 +7,17 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { IsNull, Repository } from 'typeorm';
 import { MissionaryPosting } from '../missionaries/entities/missionary-posting.entity';
 import { AuthenticatedUser } from '../users/users.service';
-import { MISSIONARY_ROLE_NAME } from '../roles/role.constants';
 import {
   MissionFieldNeed,
   MissionFieldNeedStatus,
 } from './entities/mission-field-need.entity';
 import { CreateMissionFieldNeedDto } from './dto/create-mission-field-need.dto';
 import { UpdateMissionFieldNeedDto } from './dto/update-mission-field-need.dto';
+import { CreateNeedBatchDto } from './dto/create-need-batch.dto';
+import {
+  MISSIONARY_ROLE_NAME,
+  SUPER_ADMIN_ROLE_NAME,
+} from '../roles/role.constants';
 import { VerifyDto } from '../common/dto/verify.dto';
 import { VerificationStatus } from '../common/enums/verification-status.enum';
 
@@ -65,6 +69,41 @@ export class MissionFieldNeedsService {
     dto: CreateMissionFieldNeedDto,
     user: AuthenticatedUser,
   ): Promise<MissionFieldNeed> {
+    await this.assertCanSubmit(dto.missionFieldId, user);
+
+    const need = this.needsRepository.create(dto);
+    return this.needsRepository.save(need);
+  }
+
+  async createBatch(
+    dto: CreateNeedBatchDto,
+    user: AuthenticatedUser,
+  ): Promise<{ needs: MissionFieldNeed[]; totalCost: number }> {
+    await this.assertCanSubmit(dto.missionFieldId, user);
+
+    const totalCost = dto.needs.reduce(
+      (sum, item) => sum + Number(item.cost),
+      0,
+    );
+    const needs = this.needsRepository.create(
+      dto.needs.map((item) => ({
+        type: item.type,
+        description: item.description,
+        cost: item.cost,
+        targetAmount: item.targetAmount ?? item.cost,
+        priority: item.priority ?? 3,
+        attachmentUrls: item.attachmentUrls,
+        missionFieldId: dto.missionFieldId,
+      })),
+    );
+    const saved = await this.needsRepository.save(needs);
+    return { needs: saved, totalCost };
+  }
+
+  private async assertCanSubmit(
+    missionFieldId: string,
+    user: AuthenticatedUser,
+  ): Promise<void> {
     if (!user.roleNames.includes(MISSIONARY_ROLE_NAME) || !user.missionaryId) {
       throw new ForbiddenException(
         'Only missionary accounts can submit mission field needs',
@@ -74,7 +113,7 @@ export class MissionFieldNeedsService {
     const activePosting = await this.missionaryPostingsRepository.findOne({
       where: {
         missionaryId: user.missionaryId,
-        missionFieldId: dto.missionFieldId,
+        missionFieldId,
         endedAt: IsNull(),
       },
       select: { id: true },
@@ -84,16 +123,44 @@ export class MissionFieldNeedsService {
         'You can only submit needs for your currently assigned mission field',
       );
     }
+  }
 
-    const need = this.needsRepository.create(dto);
-    return this.needsRepository.save(need);
+  private async assertCanUpdateNeed(
+    need: MissionFieldNeed,
+    user: AuthenticatedUser,
+  ): Promise<void> {
+    const isMissionaryOnly =
+      user.roleNames.includes(MISSIONARY_ROLE_NAME) &&
+      !user.roleNames.includes(SUPER_ADMIN_ROLE_NAME);
+    if (!isMissionaryOnly) return;
+    if (!user.missionaryId) {
+      throw new ForbiddenException(
+        'Only missionary accounts can submit mission field needs',
+      );
+    }
+
+    const activePosting = await this.missionaryPostingsRepository.findOne({
+      where: {
+        missionaryId: user.missionaryId,
+        missionFieldId: need.missionFieldId,
+        endedAt: IsNull(),
+      },
+      select: { id: true },
+    });
+    if (!activePosting) {
+      throw new ForbiddenException(
+        'You can only update needs for your currently assigned mission field',
+      );
+    }
   }
 
   async update(
     id: string,
     dto: UpdateMissionFieldNeedDto,
+    user: AuthenticatedUser,
   ): Promise<MissionFieldNeed> {
     const need = await this.findOneAdmin(id);
+    await this.assertCanUpdateNeed(need, user);
     Object.assign(need, dto);
     return this.needsRepository.save(need);
   }
