@@ -31,6 +31,14 @@ export class MissionFieldNeedResponseDto {
   @ApiProperty({ type: String, example: '12500.00' })
   amountRaised!: string;
 
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    example: '4500.00',
+    description: 'Estimated cost of the need; decimal serialized as a string',
+  })
+  cost!: string | null;
+
   @ApiProperty({ example: 3 })
   priority!: number;
 
