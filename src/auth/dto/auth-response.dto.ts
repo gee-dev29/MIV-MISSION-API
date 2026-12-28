@@ -28,14 +28,6 @@ export class AuthUserDto {
 
   @ApiProperty({ type: [AuthRoleDto] })
   roles!: AuthRoleDto[];
-
-  @ApiProperty({
-    type: String,
-    nullable: true,
-    format: 'uuid',
-    example: '123e4567-e89b-12d3-a456-426614174001',
-  })
-  missionaryId!: string | null;
 }
 
 export class AuthResponseDto {
