@@ -41,6 +41,17 @@ export class CreateMissionFieldNeedDto {
   @Min(0)
   targetAmount!: number;
 
+  @ApiPropertyOptional({
+    example: 4500,
+    minimum: 0,
+    description: 'Estimated cost of fulfilling this need.',
+  })
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Min(0)
+  cost?: number;
+
   @ApiPropertyOptional({ example: 2, minimum: 1, maximum: 5 })
   @IsOptional()
   @Type(() => Number)
