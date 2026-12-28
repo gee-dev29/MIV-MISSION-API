@@ -45,6 +45,11 @@ export class UploadsService {
   async uploadVideo(file?: Express.Multer.File): Promise<UploadResponseDto> {
     return this.uploadToMinio('videos', file);
   }
+  getViewUrl(key: string): Promise<string> {
+    const config = this.getConfiguration();
+    const client = this.getOrCreateClient(config);
+    return client.presignedGetObject(config.bucket, key, 60 * 60);
+  }
 
   private async uploadToMinio(
     folder: 'images' | 'videos',
