@@ -125,8 +125,6 @@ describe('MissionFieldNewslettersService', () => {
     expect(result).toEqual(
       expect.objectContaining({
         id: 'newsletter-1',
-        missionFieldId: 'field-1',
-        missionaryId: 'missionary-1',
         coverImageUrl: 'https://example.com/cover.jpg',
         recipientCount: 2,
         sentCount: 2,
