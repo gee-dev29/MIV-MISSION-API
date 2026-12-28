@@ -1,3 +1,4 @@
+import { Exclude } from 'class-transformer';
 import {
   Column,
   CreateDateColumn,
@@ -38,6 +39,7 @@ export class FamilyMember {
   @JoinColumn({ name: 'missionaryId' })
   missionary!: Missionary;
 
+  @Exclude()
   @Column()
   missionaryId!: string;
 
