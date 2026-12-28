@@ -104,3 +104,110 @@ describe('MissionFieldNeedsService.create', () => {
     expect(needsRepository.create).not.toHaveBeenCalled();
   });
 });
+
+describe('MissionFieldNeedsService.createBatch', () => {
+  let service: MissionFieldNeedsService;
+  let needsRepository: { create: jest.Mock; save: jest.Mock };
+  let postingsRepository: {
+    findOne: jest.Mock<
+      Promise<MissionaryPosting | null>,
+      [FindOneOptions<MissionaryPosting>]
+    >;
+  };
+
+  const missionaryUser: AuthenticatedUser = {
+    id: 'user-1',
+    email: 'missionary@example.com',
+    missionaryId: 'missionary-1',
+    permissions: ['mission_field_needs.create'],
+    roleNames: ['Missionary'],
+  };
+
+  const batchDto = {
+    missionFieldId: 'field-1',
+    needs: [
+      {
+        type: MissionFieldNeedType.WATER,
+        description: 'Water well',
+        cost: 3000,
+        attachmentUrls: ['https://example.com/well.jpg'],
+      },
+      {
+        type: MissionFieldNeedType.BUILDING,
+        description: 'Church hall',
+        cost: 7000,
+        targetAmount: 10000,
+        attachmentUrls: ['https://example.com/hall.jpg'],
+      },
+    ],
+  };
+
+  beforeEach(async () => {
+    needsRepository = {
+      create: jest.fn((value: unknown) => value),
+      save: jest.fn((value: unknown) => Promise.resolve(value)),
+    };
+    postingsRepository = {
+      findOne: jest.fn<
+        Promise<MissionaryPosting | null>,
+        [FindOneOptions<MissionaryPosting>]
+      >(),
+    };
+
+    const moduleRef = await Test.createTestingModule({
+      providers: [
+        MissionFieldNeedsService,
+        {
+          provide: getRepositoryToken(MissionFieldNeed),
+          useValue: needsRepository,
+        },
+        {
+          provide: getRepositoryToken(MissionaryPosting),
+          useValue: postingsRepository,
+        },
+      ],
+    }).compile();
+
+    service = moduleRef.get(MissionFieldNeedsService);
+  });
+
+  it('creates all needs in one save and returns the summed total cost', async () => {
+    postingsRepository.findOne.mockResolvedValue(
+      Object.assign(new MissionaryPosting(), { id: 'posting-1' }),
+    );
+
+    const result = await service.createBatch(batchDto, missionaryUser);
+
+    expect(needsRepository.save).toHaveBeenCalledTimes(1);
+    type CreatedNeed = {
+      missionFieldId: string;
+      cost: number;
+      targetAmount: number;
+    };
+    const created = (
+      needsRepository.create.mock.calls as unknown as [CreatedNeed[]][]
+    )[0][0];
+    expect(created).toHaveLength(2);
+    expect(created[0]).toMatchObject({
+      missionFieldId: 'field-1',
+      cost: 3000,
+      targetAmount: 3000,
+    });
+    expect(created[1]).toMatchObject({
+      missionFieldId: 'field-1',
+      cost: 7000,
+      targetAmount: 10000,
+    });
+    expect(result.totalCost).toBe(10000);
+    expect(result.needs).toHaveLength(2);
+  });
+
+  it('rejects batch submission without an active assignment', async () => {
+    postingsRepository.findOne.mockResolvedValue(null);
+
+    await expect(
+      service.createBatch(batchDto, missionaryUser),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(needsRepository.save).not.toHaveBeenCalled();
+  });
+});
