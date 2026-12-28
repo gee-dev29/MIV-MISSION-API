@@ -1,3 +1,4 @@
+import { Exclude } from 'class-transformer';
 import {
   Column,
   CreateDateColumn,
@@ -21,6 +22,7 @@ export class User {
   @Column({ unique: true })
   email!: string;
 
+  @Exclude()
   @Column()
   passwordHash!: string;
 
@@ -45,6 +47,7 @@ export class User {
   @JoinColumn({ name: 'missionaryId' })
   missionaryProfile!: Missionary | null;
 
+  @Exclude()
   @Column({ type: 'uuid', nullable: true, unique: true })
   missionaryId!: string | null;
 
@@ -52,6 +55,7 @@ export class User {
   @JoinColumn({ name: 'familyMemberId' })
   familyMemberProfile!: FamilyMember | null;
 
+  @Exclude()
   @Column({ type: 'uuid', nullable: true, unique: true })
   familyMemberId!: string | null;
 
