@@ -9,9 +9,6 @@ export class MissionFieldNeedResponseDto {
   @ApiProperty({ format: 'uuid' })
   id!: string;
 
-  @ApiProperty({ format: 'uuid', description: 'Parent mission field id' })
-  missionFieldId!: string;
-
   @ApiProperty({
     enum: MissionFieldNeedType,
     example: MissionFieldNeedType.WATER,
