@@ -48,6 +48,7 @@ export const OPERATION_IDS: Record<string, string> = {
   'PATCH /mission-field-needs/{id}': 'updateMissionFieldNeed',
   'DELETE /mission-field-needs/{id}': 'deleteMissionFieldNeed',
   'POST /mission-field-needs': 'createMissionFieldNeed',
+  'POST /mission-field-needs/batch': 'createMissionFieldNeedBatch',
   'PATCH /mission-field-needs/{id}/verify': 'verifyMissionFieldNeed',
   'GET /missionaries': 'getMissionaries',
   'POST /missionaries': 'createMissionary',
@@ -82,6 +83,7 @@ export const OPERATION_IDS: Record<string, string> = {
   'POST /uploads/image': 'uploadImage',
   'POST /uploads/video': 'uploadVideo',
   'POST /messages': 'sendMessage',
+  'GET /files/{bucket}/{folder}/{name}': 'viewFile',
 };
 
 interface OperationLike {
