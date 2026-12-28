@@ -1,3 +1,4 @@
+import { Exclude } from 'class-transformer';
 import {
   Column,
   CreateDateColumn,
@@ -41,14 +42,17 @@ export class PaidSubscription {
   @Column({ type: 'enum', enum: PaymentProviderName })
   provider!: PaymentProviderName;
 
+  @Exclude()
   @Index('IDX_paid_subscriptions_provider_subscription_id')
   @Column({ type: 'varchar', nullable: true })
   providerSubscriptionId!: string | null;
 
+  @Exclude()
   @Column({ type: 'varchar', nullable: true })
   providerCustomerId!: string | null;
 
   /** Paystack email token required by the subscription disable endpoint. */
+  @Exclude()
   @Column({ type: 'varchar', nullable: true })
   providerEmailToken!: string | null;
 
@@ -69,6 +73,7 @@ export class PaidSubscription {
   @JoinColumn({ name: 'missionFieldId' })
   missionField!: MissionField;
 
+  @Exclude()
   @Column()
   missionFieldId!: string;
 
@@ -76,6 +81,7 @@ export class PaidSubscription {
   @JoinColumn({ name: 'missionFieldNeedId' })
   missionFieldNeed!: MissionFieldNeed | null;
 
+  @Exclude()
   @Column({ type: 'uuid', nullable: true })
   missionFieldNeedId!: string | null;
 
