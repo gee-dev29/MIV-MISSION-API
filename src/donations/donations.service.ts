@@ -100,6 +100,7 @@ export class DonationsService {
   async findByReference(reference: string): Promise<Donation> {
     const donation = await this.donationsRepository.findOne({
       where: { reference },
+      relations: { missionField: true, missionFieldNeed: true },
     });
     if (!donation) throw new NotFoundException('Donation not found');
     return donation;
@@ -118,6 +119,7 @@ export class DonationsService {
       skip: (page - 1) * limit,
       take: limit,
       order: { createdAt: 'DESC' },
+      relations: { missionField: true, missionFieldNeed: true },
     });
     return { data, total, page, limit };
   }
