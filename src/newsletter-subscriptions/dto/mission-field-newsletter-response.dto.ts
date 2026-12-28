@@ -4,12 +4,6 @@ export class MissionFieldNewsletterResponseDto {
   @ApiProperty({ format: 'uuid' })
   id!: string;
 
-  @ApiProperty({ format: 'uuid' })
-  missionFieldId!: string;
-
-  @ApiProperty({ type: String, nullable: true, format: 'uuid' })
-  missionaryId!: string | null;
-
   @ApiProperty({ example: 'Harvest Thanksgiving' })
   title!: string;
 
