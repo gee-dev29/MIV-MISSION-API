@@ -28,9 +28,6 @@ export class MissionaryResponseDto {
   @ApiProperty({ type: String, nullable: true, format: 'date' })
   assignedAt!: Date | null;
 
-  @ApiProperty({ type: String, nullable: true, format: 'uuid' })
-  missionFieldId!: string | null;
-
   @ApiProperty({ type: MissionFieldResponseDto, nullable: true })
   missionField!: MissionFieldResponseDto | null;
 
