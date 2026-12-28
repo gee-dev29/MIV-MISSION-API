@@ -1500,18 +1500,12 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/AuthRoleDto'
-        missionaryId:
-          type: string
-          nullable: true
-          format: uuid
-          example: 123e4567-e89b-12d3-a456-426614174001
       required:
         - id
         - email
         - name
         - photoUrl
         - roles
-        - missionaryId
     AuthResponseDto:
       type: object
       properties:
@@ -1591,14 +1585,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/UserRoleSummaryDto'
-        missionaryId:
-          type: string
-          nullable: true
-          format: uuid
-        familyMemberId:
-          type: string
-          nullable: true
-          format: uuid
         createdAt:
           format: date-time
           type: string
@@ -1612,8 +1598,6 @@ components:
         - photoUrl
         - isActive
         - roles
-        - missionaryId
-        - familyMemberId
         - createdAt
         - updatedAt
     CreateUserDto:
@@ -1921,10 +1905,6 @@ components:
         id:
           type: string
           format: uuid
-        missionaryId:
-          type: string
-          nullable: true
-          format: uuid
         missionaryName:
           type: string
           example: Jane Doe
@@ -1941,7 +1921,6 @@ components:
           example: true
       required:
         - id
-        - missionaryId
         - missionaryName
         - startedAt
         - endedAt
@@ -2055,10 +2034,6 @@ components:
         id:
           type: string
           format: uuid
-        missionFieldId:
-          type: string
-          format: uuid
-          description: Parent mission field id
         type:
           type: string
           enum:
@@ -2118,7 +2093,6 @@ components:
           type: string
       required:
         - id
-        - missionFieldId
         - type
         - description
         - targetAmount
@@ -2311,9 +2285,6 @@ components:
           type: string
           nullable: true
           format: url
-        missionaryId:
-          type: string
-          format: uuid
         createdAt:
           format: date-time
           type: string
@@ -2326,7 +2297,6 @@ components:
         - relationship
         - dateOfBirth
         - photoUrl
-        - missionaryId
         - createdAt
         - updatedAt
     MissionaryResponseDto:
@@ -2363,10 +2333,6 @@ components:
           type: string
           nullable: true
           format: date
-        missionFieldId:
-          type: string
-          nullable: true
-          format: uuid
         missionField:
           nullable: true
           type: object
@@ -2391,7 +2357,6 @@ components:
         - phone
         - status
         - assignedAt
-        - missionFieldId
         - missionField
         - familyMembers
         - createdAt
@@ -2681,13 +2646,10 @@ components:
         currency:
           type: string
           example: USD
-        missionFieldId:
-          type: string
-          format: uuid
-        missionFieldNeedId:
-          type: string
-          nullable: true
-          format: uuid
+        missionField:
+          $ref: '#/components/schemas/MissionFieldResponseDto'
+        missionFieldNeed:
+          $ref: '#/components/schemas/MissionFieldNeedResponseDto'
         provider:
           type: string
           enum:
@@ -2718,8 +2680,6 @@ components:
         - donorEmail
         - amount
         - currency
-        - missionFieldId
-        - missionFieldNeedId
         - provider
         - providerReference
         - status
@@ -2775,16 +2735,12 @@ components:
         email:
           type: string
           example: jane@example.com
-        missionFieldId:
-          type: string
-          format: uuid
         subscribed:
           type: boolean
           example: true
       required:
         - subscriptionId
         - email
-        - missionFieldId
         - subscribed
     UnsubscribeResponseDto:
       type: object
@@ -2858,13 +2814,6 @@ components:
         id:
           type: string
           format: uuid
-        missionFieldId:
-          type: string
-          format: uuid
-        missionaryId:
-          type: string
-          nullable: true
-          format: uuid
         title:
           type: string
           example: Harvest Thanksgiving
@@ -2887,8 +2836,6 @@ components:
           format: date-time
       required:
         - id
-        - missionFieldId
-        - missionaryId
         - title
         - coverImageUrl
         - recipientCount
@@ -2987,12 +2934,10 @@ components:
             - stripe
             - paystack
           example: stripe
-        providerSubscriptionId:
-          type: string
-          nullable: true
-        providerCustomerId:
-          type: string
-          nullable: true
+        missionField:
+          $ref: '#/components/schemas/MissionFieldResponseDto'
+        missionFieldNeed:
+          $ref: '#/components/schemas/MissionFieldNeedResponseDto'
         amount:
           type: string
           example: '30.00'
@@ -3008,13 +2953,6 @@ components:
             - quarterly
             - yearly
           example: monthly
-        missionFieldId:
-          type: string
-          format: uuid
-        missionFieldNeedId:
-          type: string
-          nullable: true
-          format: uuid
         status:
           type: string
           enum:
@@ -3047,13 +2985,9 @@ components:
         - donorName
         - donorEmail
         - provider
-        - providerSubscriptionId
-        - providerCustomerId
         - amount
         - currency
         - interval
-        - missionFieldId
-        - missionFieldNeedId
         - status
         - currentPeriodStart
         - currentPeriodEnd
