@@ -1,3 +1,4 @@
+import { Exclude } from 'class-transformer';
 import {
   Column,
   CreateDateColumn,
@@ -20,6 +21,7 @@ export class PaymentEvent {
   @JoinColumn({ name: 'donationId' })
   donation!: Donation;
 
+  @Exclude()
   @Column()
   donationId!: string;
 
