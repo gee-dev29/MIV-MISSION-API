@@ -7,9 +7,6 @@ export class SubscribeResponseDto {
   @ApiProperty({ example: 'jane@example.com' })
   email!: string;
 
-  @ApiProperty({ format: 'uuid' })
-  missionFieldId!: string;
-
   @ApiProperty({ example: true })
   subscribed!: boolean;
 }
