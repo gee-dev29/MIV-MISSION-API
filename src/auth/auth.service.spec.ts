@@ -40,6 +40,6 @@ describe('AuthService.login', () => {
       sub: user.id,
       missionaryId: user.missionaryId,
     });
-    expect(result.user.missionaryId).toBe(user.missionaryId);
+    expect(result.user).not.toHaveProperty('missionaryId');
   });
 });
