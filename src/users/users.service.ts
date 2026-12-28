@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, Raw, Repository } from 'typeorm';
 import { FamilyMember } from '../family-members/entities/family-member.entity';
 import { Missionary } from '../missionaries/entities/missionary.entity';
 import { Role } from '../roles/entities/role.entity';
@@ -47,7 +47,11 @@ export class UsersService {
 
   async findByEmail(email: string): Promise<User | null> {
     return this.usersRepository.findOne({
-      where: { email },
+      where: {
+        email: Raw((alias) => `LOWER(${alias}) = LOWER(:email)`, {
+          email: email.trim(),
+        }),
+      },
       relations: { roles: { permissions: true } },
     });
   }
@@ -133,7 +137,7 @@ export class UsersService {
 
       const repository = manager.getRepository(User);
       const created = repository.create({
-        email: dto.email,
+        email: dto.email.trim().toLowerCase(),
         name: dto.name,
         photoUrl: dto.photoUrl?.trim() || null,
         passwordHash: await bcrypt.hash(dto.password, SALT_ROUNDS),
@@ -152,7 +156,7 @@ export class UsersService {
   }
 
   async registerMissionary(dto: MissionarySignupDto) {
-    const email = dto.email.trim();
+    const email = dto.email.trim().toLowerCase();
     if (await this.findByEmail(email)) {
       throw new ConflictException('Email already in use');
     }
@@ -161,7 +165,9 @@ export class UsersService {
     const user = await this.dataSource.transaction(async (manager) => {
       const missionariesRepository = manager.getRepository(Missionary);
       const existingProfile = await missionariesRepository.findOne({
-        where: { email },
+        where: {
+          email: Raw((alias) => `LOWER(${alias}) = LOWER(:email)`, { email }),
+        },
       });
       if (existingProfile) {
         throw new ConflictException(
@@ -223,10 +229,13 @@ export class UsersService {
     });
     if (!user) throw new NotFoundException('User not found');
 
-    if (dto.email && dto.email !== user.email) {
-      const existing = await this.findByEmail(dto.email);
-      if (existing) throw new ConflictException('Email already in use');
-      user.email = dto.email;
+    const normalizedEmail = dto.email?.trim().toLowerCase();
+    if (normalizedEmail && normalizedEmail !== user.email.toLowerCase()) {
+      const existing = await this.findByEmail(normalizedEmail);
+      if (existing && existing.id !== user.id) {
+        throw new ConflictException('Email already in use');
+      }
+      user.email = normalizedEmail;
     }
     if (dto.name !== undefined) user.name = dto.name;
     if (dto.photoUrl !== undefined) {
