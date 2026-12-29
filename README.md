@@ -91,8 +91,9 @@ The default role names are:
 - `Super administrator`: all administrative route permissions except missionary-only
   need submission (`mission_field_needs.create`).
 - `Missionary`: submit needs only for their currently assigned mission field,
-  add family records only to their own profile, publish newsletters under
-  their profile, and upload images. Submitted needs require review.
+  create, update, and delete family records only on their own profile, publish
+  newsletters under their profile, and upload images. Submitted needs require
+  review.
 - `Supporter`: authenticated account with no assigned route permissions;
   supporters interact through the public donation and subscription endpoints.
 
@@ -101,18 +102,20 @@ permission to them through `/roles` and `/permissions`.
 
 User creation and updates accept role names from `GET /roles`.
 
-### Missionary self-registration
+### Missionary onboarding
 
-Missionaries can sign themselves up, but cannot choose or assign themselves to
-a mission field. An administrator must review the profile and assign a field.
-Until assigned, the missionary cannot submit needs. Register using
-`POST /missionaries` without a JWT, providing `fullName`, `email`, `password`,
-and optional `phone` and `bio`. This is the single missionary creation
-endpoint; it creates both the profile and login account. The response includes
-an access token and the new missionary profile ID. The profile is created
-without a mission-field assignment; a Super administrator assigns it through
-`PATCH /missionaries/:id/assign` with a mission field ID and an optional
-assignment date:
+Missionaries do not self-register; an administrator onboards them. `POST
+/missionaries` requires a JWT with the `missionaries.create` permission
+(Super administrator) and creates both the profile and login account in one
+transaction. Provide `fullName`, `email`, and optional `password`, `phone`,
+`bio`, and `photoUrl`. When `password` is provided, the welcome email includes
+the login credentials. When `password` is omitted, a random password is set
+and the missionary receives an email with a secure link to create their own
+password (the same flow as `POST /auth/forgot-password`).
+The response includes an access token and the new missionary profile ID. The
+profile is created without a mission-field assignment; a Super administrator
+assigns it through `PATCH /missionaries/:id/assign` with a mission field ID
+and an optional assignment date:
 
 ```json
 { "missionFieldId": "<mission-field-uuid>", "assignedAt": "2025-01-15" }
@@ -216,8 +219,10 @@ a logged-in user's JWT. For example, this includes
 `GET /mission-field-needs/:id`, `GET /missionaries`, and
 `GET /missionaries/:missionaryId/family`.
 `POST /family-members` requires a JWT and the `family_members.create`
-permission. A Missionary can create family members only when the submitted
-`missionaryId` matches the linked profile ID in the signed token.
+permission. `PATCH` and `DELETE /family-members/:id` require the
+`family_members.update`/`family_members.delete` permissions. A Missionary can
+manage family members only on the missionary profile linked to their signed
+token.
 
 ## Mission-field newsletter subscriptions
 
