@@ -37,9 +37,9 @@ describe('mission data read route authentication', () => {
     }
   });
 
-  it('keeps missionary signup public', () => {
+  it('requires a JWT for admin-driven missionary onboarding', () => {
     expect(
       guardsFor(handlerFor(MissionariesController.prototype, 'signup')),
-    ).not.toContain(JwtAuthGuard);
+    ).toContain(JwtAuthGuard);
   });
 });
