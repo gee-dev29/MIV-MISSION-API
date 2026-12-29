@@ -42,9 +42,11 @@ export class MissionFieldNeedsController {
   @ApiOkResponse({ type: [MissionFieldNeedResponseDto] })
   findAllForMissionFieldPublic(
     @Param('missionFieldId') missionFieldId: string,
+    @Req() request: Request & { user: AuthenticatedUser },
   ) {
     return this.missionFieldNeedsService.findAllForMissionFieldPublic(
       missionFieldId,
+      request.user,
     );
   }
 
