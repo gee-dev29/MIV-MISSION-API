@@ -6,6 +6,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { IsNull, Repository } from 'typeorm';
 import { MissionaryPosting } from '../missionaries/entities/missionary-posting.entity';
+import { PermissionCode } from '../common/permissions/permission-catalog';
 import { AuthenticatedUser } from '../users/users.service';
 import {
   MissionFieldNeed,
@@ -32,7 +33,11 @@ export class MissionFieldNeedsService {
 
   async findAllForMissionFieldPublic(
     missionFieldId: string,
+    user: AuthenticatedUser,
   ): Promise<MissionFieldNeed[]> {
+    if (await this.canViewAllNeeds(missionFieldId, user)) {
+      return this.findAllForMissionFieldAdmin(missionFieldId);
+    }
     return this.needsRepository.find({
       where: {
         missionFieldId,
@@ -40,6 +45,27 @@ export class MissionFieldNeedsService {
       },
       order: { priority: 'ASC' },
     });
+  }
+
+  private async canViewAllNeeds(
+    missionFieldId: string,
+    user: AuthenticatedUser,
+  ): Promise<boolean> {
+    if (
+      user.permissions.includes(PermissionCode.MISSION_FIELD_NEEDS_READ_ADMIN)
+    ) {
+      return true;
+    }
+    if (!user.missionaryId) return false;
+    const activePosting = await this.missionaryPostingsRepository.findOne({
+      where: {
+        missionaryId: user.missionaryId,
+        missionFieldId,
+        endedAt: IsNull(),
+      },
+      select: { id: true },
+    });
+    return activePosting !== null;
   }
 
   async findAllForMissionFieldAdmin(
