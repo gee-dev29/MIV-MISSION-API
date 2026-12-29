@@ -1647,11 +1647,6 @@ components:
           example: 123e4567-e89b-12d3-a456-426614174000
           format: uuid
           description: Link this account to an existing missionary profile.
-        familyMemberId:
-          type: object
-          example: 123e4567-e89b-12d3-a456-426614174001
-          format: uuid
-          description: Link this account to an existing family member profile.
       required:
         - email
         - password
@@ -1688,11 +1683,6 @@ components:
           example: 123e4567-e89b-12d3-a456-426614174000
           format: uuid
           description: Link this account to an existing missionary profile.
-        familyMemberId:
-          type: object
-          example: 123e4567-e89b-12d3-a456-426614174001
-          format: uuid
-          description: Link this account to an existing family member profile.
     PermissionSummaryDto:
       type: object
       properties:
