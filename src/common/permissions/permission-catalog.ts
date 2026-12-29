@@ -274,6 +274,7 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, PermissionCode[]> = {
   ),
   Missionary: [
     PermissionCode.MISSION_FIELD_NEEDS_CREATE,
+    PermissionCode.MISSION_FIELD_NEEDS_UPDATE,
     PermissionCode.FAMILY_MEMBERS_CREATE,
     PermissionCode.FAMILY_MEMBERS_UPDATE,
     PermissionCode.FAMILY_MEMBERS_DELETE,
