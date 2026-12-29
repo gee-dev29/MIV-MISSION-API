@@ -30,8 +30,8 @@ export class Missionary {
   @Column({ type: 'text', nullable: true })
   bio!: string;
 
-  @Column({ nullable: true })
-  photoUrl!: string;
+  @Column({ type: 'varchar', length: 2048, nullable: true })
+  photoUrl!: string | null;
 
   @Column({ nullable: true })
   email!: string;
