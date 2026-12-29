@@ -65,11 +65,14 @@ export class MissionariesController {
     return this.missionariesService.findOne(id);
   }
 
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Post()
+  @RequirePermissions(PermissionCode.MISSIONARIES_CREATE)
   @ApiCreatedResponse({
     type: AuthResponseDto,
     description:
-      'Missionary profile and user account created with JWT access token.',
+      'Missionary profile and user account created; login credentials are emailed to the missionary.',
   })
   signup(@Body() dto: MissionarySignupDto): Promise<AuthResponseDto> {
     return this.authService.registerMissionary(dto);
