@@ -141,16 +141,23 @@ export class NotificationsService {
     recipientEmail: string,
     recipientName: string,
     roleNames: string[],
+    password?: string,
   ): Promise<void> {
     const safeName = this.escapeHtml(recipientName);
     const roleList = roleNames.length ? roleNames.join(', ') : 'user';
     const safeRoleList = this.escapeHtml(roleList);
+    const credentialsText = password
+      ? `\n\nYour login credentials:\nEmail: ${recipientEmail}\nPassword: ${password}\n\nPlease change your password after your first sign-in.`
+      : '';
+    const credentialsHtml = password
+      ? `<p>Your login credentials:</p><ul><li><strong>Email:</strong> ${this.escapeHtml(recipientEmail)}</li><li><strong>Password:</strong> ${this.escapeHtml(password)}</li></ul><p>Please change your password after your first sign-in.</p>`
+      : '';
 
     await this.send({
       to: recipientEmail,
       subject: 'Welcome to MIV Mission',
-      text: `Hello ${recipientName},\n\nWelcome to MIV Mission. Your account is ready. Your account role${roleNames.length === 1 ? ' is' : 's are'}: ${roleList}.\n\nSign in using the credentials provided during registration or by your administrator.`,
-      html: `<p>Hello ${safeName},</p><p>Welcome to MIV Mission. Your account is ready.</p><p>Your account role${roleNames.length === 1 ? ' is' : 's are'}: ${safeRoleList}.</p><p>Sign in using the credentials provided during registration or by your administrator.</p>`,
+      text: `Hello ${recipientName},\n\nWelcome to MIV Mission. Your account is ready. Your account role${roleNames.length === 1 ? ' is' : 's are'}: ${roleList}.${credentialsText}\n\nSign in using the credentials provided during registration or by your administrator.`,
+      html: `<p>Hello ${safeName},</p><p>Welcome to MIV Mission. Your account is ready.</p><p>Your account role${roleNames.length === 1 ? ' is' : 's are'}: ${safeRoleList}.</p>${credentialsHtml}<p>Sign in using the credentials provided during registration or by your administrator.</p>`,
     });
   }
 
