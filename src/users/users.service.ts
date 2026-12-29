@@ -286,6 +286,11 @@ export class UsersService {
     }
 
     await this.usersRepository.save(user);
+    if (dto.photoUrl !== undefined && user.missionaryId) {
+      await this.dataSource
+        .getRepository(Missionary)
+        .update({ id: user.missionaryId }, { photoUrl: user.photoUrl ?? null });
+    }
     return this.findById(user.id);
   }
 
