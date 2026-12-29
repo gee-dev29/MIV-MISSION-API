@@ -12,6 +12,7 @@ import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
 import { User } from '../users/entities/user.entity';
 import { NotificationsService } from '../notifications/notifications.service';
 import { MissionField } from '../mission-fields/entities/mission-field.entity';
+import { AuthenticatedUser } from '../users/users.service';
 
 @Injectable()
 export class MissionariesService {
@@ -31,6 +32,13 @@ export class MissionariesService {
       order: { createdAt: 'DESC' },
     });
     return { data, total, page, limit };
+  }
+
+  async findMe(user: AuthenticatedUser): Promise<Missionary> {
+    if (!user.missionaryId) {
+      throw new NotFoundException('Missionary profile not found');
+    }
+    return this.findOne(user.missionaryId);
   }
 
   async findOne(id: string): Promise<Missionary> {
@@ -164,6 +172,14 @@ export class MissionariesService {
         }
 
         await missionariesRepository.save(missionary);
+        if (dto.photoUrl !== undefined) {
+          await manager
+            .getRepository(User)
+            .update(
+              { missionaryId: id },
+              { photoUrl: missionary.photoUrl ?? null },
+            );
+        }
         const savedMissionary =
           (await missionariesRepository.findOne({
             where: { id },
