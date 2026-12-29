@@ -713,6 +713,21 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthResponseDto'
       tags: *ref_7
+  /missionaries/me:
+    get:
+      description: GET /missionaries/me
+      operationId: getMyMissionaryProfile
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionaryResponseDto'
+      security:
+        - bearer: []
+      tags: *ref_7
   /missionaries/{id}:
     get:
       description: GET /missionaries/{id}
