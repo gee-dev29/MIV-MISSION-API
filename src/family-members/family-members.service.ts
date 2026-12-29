@@ -8,7 +8,10 @@ import { Repository } from 'typeorm';
 import { FamilyMember } from './entities/family-member.entity';
 import { CreateFamilyMemberDto } from './dto/create-family-member.dto';
 import { UpdateFamilyMemberDto } from './dto/update-family-member.dto';
-import { MISSIONARY_ROLE_NAME } from '../roles/role.constants';
+import {
+  MISSIONARY_ROLE_NAME,
+  SUPER_ADMIN_ROLE_NAME,
+} from '../roles/role.constants';
 import { AuthenticatedUser } from '../users/users.service';
 
 @Injectable()
@@ -47,14 +50,32 @@ export class FamilyMembersService {
     return this.familyMembersRepository.save(member);
   }
 
-  async update(id: string, dto: UpdateFamilyMemberDto): Promise<FamilyMember> {
+  async update(
+    id: string,
+    dto: UpdateFamilyMemberDto,
+    user: AuthenticatedUser,
+  ): Promise<FamilyMember> {
     const member = await this.findOne(id);
+    this.assertCanManage(member, user);
     Object.assign(member, dto);
     return this.familyMembersRepository.save(member);
   }
 
-  async remove(id: string): Promise<void> {
+  async remove(id: string, user: AuthenticatedUser): Promise<void> {
     const member = await this.findOne(id);
+    this.assertCanManage(member, user);
     await this.familyMembersRepository.remove(member);
+  }
+
+  private assertCanManage(member: FamilyMember, user: AuthenticatedUser): void {
+    const isMissionaryOnly =
+      user.roleNames.includes(MISSIONARY_ROLE_NAME) &&
+      !user.roleNames.includes(SUPER_ADMIN_ROLE_NAME);
+    if (!isMissionaryOnly) return;
+    if (!user.missionaryId || member.missionaryId !== user.missionaryId) {
+      throw new ForbiddenException(
+        'You can only manage family members on your own missionary profile',
+      );
+    }
   }
 }
