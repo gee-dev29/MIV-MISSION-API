@@ -56,8 +56,12 @@ export class FamilyMembersController {
   @Patch('family-members/:id')
   @RequirePermissions(PermissionCode.FAMILY_MEMBERS_UPDATE)
   @ApiOkResponse({ type: FamilyMemberResponseDto })
-  update(@Param('id') id: string, @Body() dto: UpdateFamilyMemberDto) {
-    return this.familyMembersService.update(id, dto);
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateFamilyMemberDto,
+    @Req() request: Request & { user: AuthenticatedUser },
+  ) {
+    return this.familyMembersService.update(id, dto, request.user);
   }
 
   @ApiBearerAuth()
@@ -65,7 +69,10 @@ export class FamilyMembersController {
   @Delete('family-members/:id')
   @RequirePermissions(PermissionCode.FAMILY_MEMBERS_DELETE)
   @ApiOkResponse({ description: 'Family member deleted' })
-  remove(@Param('id') id: string) {
-    return this.familyMembersService.remove(id);
+  remove(
+    @Param('id') id: string,
+    @Req() request: Request & { user: AuthenticatedUser },
+  ) {
+    return this.familyMembersService.remove(id, request.user);
   }
 }
