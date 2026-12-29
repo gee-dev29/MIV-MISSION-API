@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { FamilyMember } from '../family-members/entities/family-member.entity';
 import { Missionary } from '../missionaries/entities/missionary.entity';
 import { Role } from '../roles/entities/role.entity';
 import { User } from './entities/user.entity';
@@ -10,7 +9,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([User, Role, Missionary, FamilyMember]),
+    TypeOrmModule.forFeature([User, Role, Missionary]),
     NotificationsModule,
   ],
   providers: [UsersService],
