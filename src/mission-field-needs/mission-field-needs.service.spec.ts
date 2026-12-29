@@ -10,7 +10,11 @@ import { MissionFieldNeedsService } from './mission-field-needs.service';
 
 describe('MissionFieldNeedsService.create', () => {
   let service: MissionFieldNeedsService;
-  let needsRepository: { create: jest.Mock; save: jest.Mock };
+  let needsRepository: {
+    create: jest.Mock;
+    save: jest.Mock;
+    find: jest.Mock;
+  };
   let postingsRepository: {
     findOne: jest.Mock<
       Promise<MissionaryPosting | null>,
@@ -39,6 +43,7 @@ describe('MissionFieldNeedsService.create', () => {
       save: jest.fn((value: Partial<MissionFieldNeed>) =>
         Promise.resolve(value),
       ),
+      find: jest.fn().mockResolvedValue([]),
     };
     postingsRepository = {
       findOne: jest.fn<
@@ -209,5 +214,97 @@ describe('MissionFieldNeedsService.createBatch', () => {
       service.createBatch(batchDto, missionaryUser),
     ).rejects.toBeInstanceOf(ForbiddenException);
     expect(needsRepository.save).not.toHaveBeenCalled();
+  });
+});
+
+describe('MissionFieldNeedsService.findAllForMissionFieldPublic', () => {
+  let service: MissionFieldNeedsService;
+  let needsRepository: { find: jest.Mock };
+  let postingsRepository: {
+    findOne: jest.Mock<
+      Promise<MissionaryPosting | null>,
+      [FindOneOptions<MissionaryPosting>]
+    >;
+  };
+
+  const missionaryUser: AuthenticatedUser = {
+    id: 'user-1',
+    email: 'missionary@example.com',
+    missionaryId: 'missionary-1',
+    permissions: ['mission_field_needs.create'],
+    roleNames: ['Missionary'],
+  };
+
+  beforeEach(async () => {
+    needsRepository = { find: jest.fn().mockResolvedValue([]) };
+    postingsRepository = {
+      findOne: jest.fn<
+        Promise<MissionaryPosting | null>,
+        [FindOneOptions<MissionaryPosting>]
+      >(),
+    };
+
+    const moduleRef = await Test.createTestingModule({
+      providers: [
+        MissionFieldNeedsService,
+        {
+          provide: getRepositoryToken(MissionFieldNeed),
+          useValue: needsRepository,
+        },
+        {
+          provide: getRepositoryToken(MissionaryPosting),
+          useValue: postingsRepository,
+        },
+      ],
+    }).compile();
+
+    service = moduleRef.get(MissionFieldNeedsService);
+  });
+
+  const lastFindWhere = (): Record<string, unknown> => {
+    const options = needsRepository.find.mock.calls[0]?.[0] as {
+      where: Record<string, unknown>;
+    };
+    return options.where;
+  };
+
+  it('returns all needs for a missionary assigned to the field', async () => {
+    postingsRepository.findOne.mockResolvedValue(
+      Object.assign(new MissionaryPosting(), { id: 'posting-1' }),
+    );
+
+    await service.findAllForMissionFieldPublic('field-1', missionaryUser);
+
+    expect(lastFindWhere()).toEqual({ missionFieldId: 'field-1' });
+  });
+
+  it('returns all needs for users with the admin read permission', async () => {
+    const adminUser: AuthenticatedUser = {
+      ...missionaryUser,
+      missionaryId: null,
+      permissions: ['mission_field_needs.read_admin'],
+      roleNames: ['Super administrator'],
+    };
+
+    await service.findAllForMissionFieldPublic('field-1', adminUser);
+
+    expect(postingsRepository.findOne).not.toHaveBeenCalled();
+    expect(lastFindWhere()).toEqual({ missionFieldId: 'field-1' });
+  });
+
+  it('returns only verified needs for other users', async () => {
+    const supporterUser: AuthenticatedUser = {
+      ...missionaryUser,
+      missionaryId: null,
+      permissions: [],
+      roleNames: ['Supporter'],
+    };
+    postingsRepository.findOne.mockResolvedValue(null);
+
+    await service.findAllForMissionFieldPublic('field-1', supporterUser);
+
+    const filter = lastFindWhere();
+    expect(filter.missionFieldId).toBe('field-1');
+    expect(filter.verificationStatus).toBe('verified');
   });
 });
