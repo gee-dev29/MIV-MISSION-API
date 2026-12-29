@@ -707,11 +707,13 @@ paths:
               $ref: '#/components/schemas/MissionarySignupDto'
       responses:
         '201':
-          description: Missionary profile and user account created with JWT access token.
+          description: Missionary profile and user account created; login credentials are emailed to the missionary.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/AuthResponseDto'
+      security:
+        - bearer: []
       tags: *ref_7
   /missionaries/me:
     get:
@@ -2403,6 +2405,7 @@ components:
           example: StrongPass123!
           minLength: 8
           format: password
+          description: Initial password for the missionary account. A temporary password is generated and emailed when omitted.
         phone:
           type: string
           example: '+233201234567'
@@ -2417,7 +2420,6 @@ components:
       required:
         - fullName
         - email
-        - password
     UpdateMissionaryDto:
       type: object
       properties:
