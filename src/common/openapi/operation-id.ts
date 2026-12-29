@@ -51,6 +51,7 @@ export const OPERATION_IDS: Record<string, string> = {
   'POST /mission-field-needs/batch': 'createMissionFieldNeedBatch',
   'PATCH /mission-field-needs/{id}/verify': 'verifyMissionFieldNeed',
   'GET /missionaries': 'getMissionaries',
+  'GET /missionaries/me': 'getMyMissionaryProfile',
   'POST /missionaries': 'createMissionary',
   'GET /missionaries/{id}': 'getMissionary',
   'PATCH /missionaries/{id}': 'updateMissionary',
