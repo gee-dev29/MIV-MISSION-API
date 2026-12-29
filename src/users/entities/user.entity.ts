@@ -10,7 +10,6 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { FamilyMember } from '../../family-members/entities/family-member.entity';
 import { Missionary } from '../../missionaries/entities/missionary.entity';
 import { Role } from '../../roles/entities/role.entity';
 
@@ -50,14 +49,6 @@ export class User {
   @Exclude()
   @Column({ type: 'uuid', nullable: true, unique: true })
   missionaryId!: string | null;
-
-  @OneToOne(() => FamilyMember, { nullable: true, onDelete: 'SET NULL' })
-  @JoinColumn({ name: 'familyMemberId' })
-  familyMemberProfile!: FamilyMember | null;
-
-  @Exclude()
-  @Column({ type: 'uuid', nullable: true, unique: true })
-  familyMemberId!: string | null;
 
   @CreateDateColumn()
   createdAt!: Date;
