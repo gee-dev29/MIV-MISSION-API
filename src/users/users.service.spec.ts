@@ -125,6 +125,7 @@ describe('UsersService.registerMissionary', () => {
       'jane@example.com',
       'Jane Doe',
       ['Missionary'],
+      'StrongPass123!',
     );
   });
 
