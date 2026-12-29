@@ -10,6 +10,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
 import { DataSource, Raw, Repository } from 'typeorm';
+import { randomBytes } from 'crypto';
 import { Missionary } from '../missionaries/entities/missionary.entity';
 import { Role } from '../roles/entities/role.entity';
 import {
@@ -139,7 +140,12 @@ export class UsersService {
     });
 
     const response = await this.findById(user.id);
-    await this.sendWelcomeEmail(response.email, response.name, dto.roleNames);
+    await this.sendWelcomeEmail(
+      response.email,
+      response.name,
+      dto.roleNames,
+      dto.password,
+    );
     return response;
   }
 
@@ -149,7 +155,8 @@ export class UsersService {
       throw new ConflictException('Email already in use');
     }
 
-    const passwordHash = await bcrypt.hash(dto.password, SALT_ROUNDS);
+    const password = dto.password ?? randomBytes(9).toString('base64url');
+    const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
     const user = await this.dataSource.transaction(async (manager) => {
       const missionariesRepository = manager.getRepository(Missionary);
       const existingProfile = await missionariesRepository.findOne({
@@ -204,6 +211,7 @@ export class UsersService {
       response.email,
       response.name,
       response.roles.map(({ name }) => name),
+      dto.password,
     );
     return { ...response, missionaryId: user.missionaryId };
   }
@@ -304,9 +312,15 @@ export class UsersService {
     email: string,
     name: string,
     roleNames: string[],
+    password?: string,
   ): Promise<void> {
     try {
-      await this.notificationsService.sendWelcomeEmail(email, name, roleNames);
+      await this.notificationsService.sendWelcomeEmail(
+        email,
+        name,
+        roleNames,
+        password,
+      );
     } catch (error) {
       this.logger.error(
         `Welcome email delivery failed for ${email}`,
