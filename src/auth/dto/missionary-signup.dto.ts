@@ -21,14 +21,17 @@ export class MissionarySignupDto {
   @MaxLength(254)
   email!: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     example: 'StrongPass123!',
     minLength: 8,
     format: 'password',
+    description:
+      'Initial password for the missionary account. A temporary password is generated and emailed when omitted.',
   })
+  @IsOptional()
   @IsString()
   @MinLength(8)
-  password!: string;
+  password?: string;
 
   @ApiPropertyOptional({ example: '+233201234567', maxLength: 32 })
   @IsOptional()
