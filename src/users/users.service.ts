@@ -10,7 +10,6 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
 import { DataSource, Raw, Repository } from 'typeorm';
-import { FamilyMember } from '../family-members/entities/family-member.entity';
 import { Missionary } from '../missionaries/entities/missionary.entity';
 import { Role } from '../roles/entities/role.entity';
 import {
@@ -126,15 +125,6 @@ export class UsersService {
         throw new BadRequestException('Missionary profile not found');
       }
 
-      const familyMember = dto.familyMemberId
-        ? await manager.getRepository(FamilyMember).findOne({
-            where: { id: dto.familyMemberId },
-          })
-        : null;
-      if (dto.familyMemberId && !familyMember) {
-        throw new BadRequestException('Family member profile not found');
-      }
-
       const repository = manager.getRepository(User);
       const created = repository.create({
         email: dto.email.trim().toLowerCase(),
@@ -144,8 +134,6 @@ export class UsersService {
         roles,
         missionaryProfile: missionary,
         missionaryId: missionary?.id ?? null,
-        familyMemberProfile: familyMember,
-        familyMemberId: familyMember?.id ?? null,
       });
       return repository.save(created);
     });
@@ -207,8 +195,6 @@ export class UsersService {
         roles: [missionaryRole],
         missionaryProfile: missionary,
         missionaryId: missionary.id,
-        familyMemberProfile: null,
-        familyMemberId: null,
       });
       return repository.save(created);
     });
@@ -272,19 +258,6 @@ export class UsersService {
       user.missionaryProfile = missionary;
       user.missionaryId = missionary?.id ?? null;
     }
-    if (dto.familyMemberId !== undefined) {
-      const familyMember = dto.familyMemberId
-        ? await this.dataSource.getRepository(FamilyMember).findOne({
-            where: { id: dto.familyMemberId },
-          })
-        : null;
-      if (dto.familyMemberId && !familyMember) {
-        throw new BadRequestException('Family member profile not found');
-      }
-      user.familyMemberProfile = familyMember;
-      user.familyMemberId = familyMember?.id ?? null;
-    }
-
     await this.usersRepository.save(user);
     if (dto.photoUrl !== undefined && user.missionaryId) {
       await this.dataSource
