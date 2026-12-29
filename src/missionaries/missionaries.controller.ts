@@ -51,6 +51,14 @@ export class MissionariesController {
 
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
+  @Get('me')
+  @ApiOkResponse({ type: MissionaryResponseDto })
+  findMe(@Req() request: Request & { user: AuthenticatedUser }) {
+    return this.missionariesService.findMe(request.user);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
   @ApiOkResponse({ type: MissionaryResponseDto })
   findOne(@Param('id') id: string) {
