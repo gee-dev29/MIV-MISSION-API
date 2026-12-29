@@ -1,3 +1,4 @@
+import { NotFoundException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
@@ -233,5 +234,37 @@ describe('MissionariesService posting history', () => {
         roles: ['Super administrator'],
       },
     );
+  });
+
+  it('findMe resolves the missionary profile from the authenticated user', async () => {
+    const missionary = { id: 'missionary-1', fullName: 'Ada Missionary' };
+    missionariesRepository.findOne.mockResolvedValue(missionary);
+
+    const result = await service.findMe({
+      id: 'user-1',
+      email: 'ada@example.com',
+      missionaryId: 'missionary-1',
+      permissions: [],
+      roleNames: ['Missionary'],
+    });
+
+    expect(result).toBe(missionary);
+    expect(missionariesRepository.findOne).toHaveBeenCalledWith({
+      where: { id: 'missionary-1' },
+      relations: { familyMembers: true, missionField: true },
+    });
+  });
+
+  it('findMe rejects users without a linked missionary profile', async () => {
+    await expect(
+      service.findMe({
+        id: 'user-1',
+        email: 'admin@example.org',
+        missionaryId: null,
+        permissions: [],
+        roleNames: ['Super administrator'],
+      }),
+    ).rejects.toBeInstanceOf(NotFoundException);
+    expect(missionariesRepository.findOne).not.toHaveBeenCalled();
   });
 });
