@@ -262,10 +262,10 @@ describe('MissionFieldNeedsService.findAllForMissionFieldPublic', () => {
   });
 
   const lastFindWhere = (): Record<string, unknown> => {
-    const options = needsRepository.find.mock.calls[0]?.[0] as {
-      where: Record<string, unknown>;
-    };
-    return options.where;
+    const calls = needsRepository.find.mock.calls as unknown as [
+      { where: Record<string, unknown> },
+    ][];
+    return calls[0][0].where;
   };
 
   it('returns all needs for a missionary assigned to the field', async () => {
