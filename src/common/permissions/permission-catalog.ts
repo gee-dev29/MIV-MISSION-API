@@ -20,6 +20,7 @@ export const PermissionCode = {
   MISSION_FIELD_NEEDS_UPDATE: 'mission_field_needs.update',
   MISSION_FIELD_NEEDS_VERIFY: 'mission_field_needs.verify',
   MISSION_FIELD_NEEDS_DELETE: 'mission_field_needs.delete',
+  MISSIONARIES_CREATE: 'missionaries.create',
   MISSIONARIES_UPDATE: 'missionaries.update',
   MISSIONARIES_ASSIGN_FIELD: 'missionaries.assign_field',
   MISSIONARIES_DELETE: 'missionaries.delete',
@@ -175,6 +176,12 @@ export const ROUTE_PERMISSIONS: readonly RoutePermission[] = [
     description: 'Delete a mission field need',
   },
   {
+    code: PermissionCode.MISSIONARIES_CREATE,
+    method: 'POST',
+    path: '/missionaries',
+    description: 'Onboard a missionary (creates profile and login account)',
+  },
+  {
     code: PermissionCode.MISSIONARIES_UPDATE,
     method: 'PATCH',
     path: '/missionaries/:id',
@@ -268,6 +275,8 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, PermissionCode[]> = {
   Missionary: [
     PermissionCode.MISSION_FIELD_NEEDS_CREATE,
     PermissionCode.FAMILY_MEMBERS_CREATE,
+    PermissionCode.FAMILY_MEMBERS_UPDATE,
+    PermissionCode.FAMILY_MEMBERS_DELETE,
     PermissionCode.MISSION_FIELD_NEWSLETTERS_CREATE,
     PermissionCode.UPLOADS_CREATE,
   ],
