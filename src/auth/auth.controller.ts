@@ -1,6 +1,16 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Post,
+} from '@nestjs/common';
 import {
   ApiAcceptedResponse,
+  ApiBadRequestResponse,
   ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
@@ -31,6 +41,41 @@ export class AuthController {
   @ApiUnauthorizedResponse({ description: 'Invalid credentials' })
   login(@Body() dto: LoginDto): Promise<AuthResponseDto> {
     return this.authService.login(dto);
+  }
+
+  @Get('activation/:token')
+  @ApiOperation({
+    summary: 'Verify an account activation token and return account details',
+  })
+  @ApiOkResponse({
+    schema: {
+      type: 'object',
+      properties: {
+        name: { type: 'string' },
+        email: { type: 'string' },
+      },
+    },
+  })
+  @ApiBadRequestResponse({ description: 'Invalid or expired activation token' })
+  getActivationDetails(@Param('token') token: string) {
+    if (!token || token.length < 32 || token.length > 128) {
+      throw new BadRequestException('Invalid activation token');
+    }
+    return this.authService.getActivationDetails(token);
+  }
+
+  @Post('activate')
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @ApiOperation({
+    summary: 'Activate an account by setting a password',
+  })
+  @ApiCreatedResponse({
+    type: AuthResponseDto,
+    description: 'Account activated; returns user details and a JWT.',
+  })
+  @ApiBadRequestResponse({ description: 'Invalid or expired activation token' })
+  activate(@Body() dto: ResetPasswordDto): Promise<AuthResponseDto> {
+    return this.authService.activate(dto);
   }
 
   @Post('forgot-password')
