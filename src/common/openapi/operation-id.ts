@@ -21,6 +21,8 @@ export const OPERATION_IDS: Record<string, string> = {
   'POST /auth/login': 'login',
   'POST /auth/forgot-password': 'forgotPassword',
   'POST /auth/reset-password': 'resetPassword',
+  'GET /auth/activation/{token}': 'getAccountActivationDetails',
+  'POST /auth/activate': 'activateAccount',
   'GET /users': 'getUsers',
   'POST /users': 'createUser',
   'PATCH /users/{id}': 'updateUser',
