@@ -36,7 +36,24 @@ export class MissionFieldsService {
       take: limit,
       order: { createdAt: 'DESC' },
     });
-    return { data, total, page, limit };
+    return {
+      data: data.map((field) => ({
+        ...field,
+        needs: field.needs.filter(
+          (need) => need.verificationStatus === VerificationStatus.VERIFIED,
+        ),
+        missionaries: field.missionaries.map((missionary) => ({
+          id: missionary.id,
+          fullName: missionary.fullName,
+          bio: missionary.bio,
+          photoUrl: missionary.photoUrl,
+          status: missionary.status,
+        })),
+      })),
+      total,
+      page,
+      limit,
+    };
   }
 
   async findAllAdmin(query: PaginationQueryDto) {
