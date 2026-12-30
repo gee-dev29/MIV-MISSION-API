@@ -1,6 +1,7 @@
 import { JwtService } from '@nestjs/jwt';
 import { AuthService } from './auth.service';
 import { PasswordResetService } from './password-reset.service';
+import { AccountActivationService } from './account-activation.service';
 import { UsersService } from '../users/users.service';
 import { User } from '../users/entities/user.entity';
 
@@ -25,10 +26,16 @@ describe('AuthService.login', () => {
       requestReset: jest.fn(),
       resetPassword: jest.fn(),
     };
+    const accountActivationService = {
+      sendActivationEmail: jest.fn(),
+      getActivationDetails: jest.fn(),
+      activate: jest.fn(),
+    };
     const authService = new AuthService(
       usersService as unknown as UsersService,
       jwtService as unknown as JwtService,
       passwordResetService as unknown as PasswordResetService,
+      accountActivationService as unknown as AccountActivationService,
     );
 
     const result = await authService.login({
