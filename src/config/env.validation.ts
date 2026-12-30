@@ -26,6 +26,7 @@ export const envValidationSchema = Joi.object({
   SMTP_USER: Joi.string().allow('').optional(),
   SMTP_PASSWORD: Joi.string().allow('').optional(),
   PASSWORD_RESET_URL: Joi.string().uri().allow('').optional(),
+  ACCOUNT_ACTIVATION_URL: Joi.string().uri().allow('').optional(),
 
   ADMIN_ALERT_DONATION_THRESHOLD: Joi.number().default(100000),
 
