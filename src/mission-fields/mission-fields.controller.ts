@@ -33,8 +33,6 @@ import { PermissionCode } from '../common/permissions/permission-catalog';
 export class MissionFieldsController {
   constructor(private readonly missionFieldsService: MissionFieldsService) {}
 
-  @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard)
   @Get()
   @ApiOkResponse({ type: MissionFieldListResponseDto })
   findAllPublic(@Query() query: ListMissionFieldsQueryDto) {
