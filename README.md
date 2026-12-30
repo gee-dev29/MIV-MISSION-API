@@ -108,10 +108,18 @@ Missionaries do not self-register; an administrator onboards them. `POST
 /missionaries` requires a JWT with the `missionaries.create` permission
 (Super administrator) and creates both the profile and login account in one
 transaction. Provide `fullName`, `email`, and optional `password`, `phone`,
-`bio`, and `photoUrl`. When `password` is provided, the welcome email includes
-the login credentials. When `password` is omitted, a random password is set
-and the missionary receives an email with a secure link to create their own
-password (the same flow as `POST /auth/forgot-password`).
+`bio`, and `photoUrl`.
+
+- When `password` is provided, the account is active immediately and the
+  welcome email includes the login credentials.
+- When `password` is omitted, the account is created inactive
+  (pending activation) and the missionary receives an email with a secure,
+  single-use activation link built from `ACCOUNT_ACTIVATION_URL` (valid for
+  72 hours). The missionary opens the link, the frontend calls
+  `GET /auth/activation/{token}` to display their name and email for
+  verification, then `POST /auth/activate` with `{ "token", "newPassword" }`
+  to set their password. On success the account becomes active and a JWT is
+  returned.
 The response includes an access token and the new missionary profile ID. The
 profile is created without a mission-field assignment; a Super administrator
 assigns it through `PATCH /missionaries/:id/assign` with a mission field ID
