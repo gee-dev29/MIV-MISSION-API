@@ -10,13 +10,19 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { PasswordResetToken } from './entities/password-reset-token.entity';
+import { AccountActivationToken } from './entities/account-activation-token.entity';
 import { PasswordResetService } from './password-reset.service';
+import { AccountActivationService } from './account-activation.service';
 
 @Module({
   imports: [
     UsersModule,
     NotificationsModule,
-    TypeOrmModule.forFeature([User, PasswordResetToken]),
+    TypeOrmModule.forFeature([
+      User,
+      PasswordResetToken,
+      AccountActivationToken,
+    ]),
     PassportModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
@@ -31,7 +37,12 @@ import { PasswordResetService } from './password-reset.service';
       }),
     }),
   ],
-  providers: [AuthService, JwtStrategy, PasswordResetService],
+  providers: [
+    AuthService,
+    JwtStrategy,
+    PasswordResetService,
+    AccountActivationService,
+  ],
   controllers: [AuthController],
   exports: [AuthService],
 })
