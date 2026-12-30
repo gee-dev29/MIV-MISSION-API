@@ -299,8 +299,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MissionFieldListResponseDto'
-      security:
-        - bearer: []
       tags: &ref_5
         - mission-fields
     post:
