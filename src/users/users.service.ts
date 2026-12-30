@@ -199,6 +199,7 @@ export class UsersService {
         name: missionary.fullName,
         photoUrl: photoUrl ?? null,
         passwordHash,
+        isActive: Boolean(dto.password),
         roles: [missionaryRole],
         missionaryProfile: missionary,
         missionaryId: missionary.id,
