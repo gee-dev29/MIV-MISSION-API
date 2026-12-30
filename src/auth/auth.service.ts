@@ -7,6 +7,7 @@ import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import type { MissionarySignupDto } from './dto/missionary-signup.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { PasswordResetService } from './password-reset.service';
+import { AccountActivationService } from './account-activation.service';
 
 @Injectable()
 export class AuthService {
@@ -16,6 +17,7 @@ export class AuthService {
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
     private readonly passwordResetService: PasswordResetService,
+    private readonly accountActivationService: AccountActivationService,
   ) {}
 
   async login(dto: LoginDto): Promise<AuthResponseDto> {
@@ -47,10 +49,10 @@ export class AuthService {
 
     if (!dto.password) {
       try {
-        await this.passwordResetService.requestReset(user.email);
+        await this.accountActivationService.sendActivationEmail(user);
       } catch (error) {
         this.logger.error(
-          'Failed to send missionary password setup email',
+          'Failed to send missionary account activation email',
           error instanceof Error ? error.message : String(error),
         );
       }
@@ -69,6 +71,33 @@ export class AuthService {
         name: user.name,
         photoUrl: user.photoUrl ?? null,
         roles: user.roles.map(({ name }) => ({ name })),
+      },
+    };
+  }
+
+  getActivationDetails(token: string) {
+    return this.accountActivationService.getActivationDetails(token);
+  }
+
+  async activate(dto: ResetPasswordDto): Promise<AuthResponseDto> {
+    const user = await this.accountActivationService.activate(
+      dto.token,
+      dto.newPassword,
+    );
+    const profile = await this.usersService.findById(user.id);
+    const accessToken = await this.jwtService.signAsync({
+      sub: user.id,
+      missionaryId: user.missionaryId,
+    });
+
+    return {
+      accessToken,
+      user: {
+        id: profile.id,
+        email: profile.email,
+        name: profile.name,
+        photoUrl: profile.photoUrl,
+        roles: profile.roles.map(({ name }) => ({ name })),
       },
     };
   }
