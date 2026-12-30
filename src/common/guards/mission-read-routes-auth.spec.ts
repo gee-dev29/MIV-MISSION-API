@@ -22,7 +22,6 @@ const handlerFor = (controller: object, method: string): object => {
 describe('mission data read route authentication', () => {
   it('requires a JWT for mission field, need, missionary, and family reads', () => {
     const handlers: [object, string][] = [
-      [MissionFieldsController.prototype, 'findAllPublic'],
       [MissionFieldsController.prototype, 'findOnePublic'],
       [MissionFieldsController.prototype, 'findMissionaryHistory'],
       [MissionFieldNeedsController.prototype, 'findAllForMissionFieldPublic'],
@@ -35,6 +34,12 @@ describe('mission data read route authentication', () => {
     for (const [controller, method] of handlers) {
       expect(guardsFor(handlerFor(controller, method))).toContain(JwtAuthGuard);
     }
+  });
+
+  it('keeps the mission field list public', () => {
+    expect(
+      guardsFor(handlerFor(MissionFieldsController.prototype, 'findAllPublic')),
+    ).not.toContain(JwtAuthGuard);
   });
 
   it('requires a JWT for admin-driven missionary onboarding', () => {
