@@ -72,6 +72,32 @@ export class NotificationsService {
     });
   }
 
+  assertAccountActivationEmailConfigured(): void {
+    this.getSmtpConfiguration();
+    if (!this.configService.get<string>('ACCOUNT_ACTIVATION_URL')) {
+      throw new ServiceUnavailableException(
+        'Account activation email is not configured',
+      );
+    }
+  }
+
+  async sendAccountActivationEmail(
+    recipientEmail: string,
+    recipientName: string,
+    activationUrl: string,
+  ): Promise<void> {
+    this.assertAccountActivationEmailConfigured();
+    const safeName = this.escapeHtml(recipientName);
+    const safeUrl = this.escapeHtml(activationUrl);
+
+    await this.send({
+      to: recipientEmail,
+      subject: 'Activate your MIV Mission account',
+      text: `Hello ${recipientName},\n\nYour MIV Mission account has been created. Use the link below to verify your details and set your password. The link expires in 72 hours:\n${activationUrl}\n\nIf you were not expecting this, you can ignore this email.`,
+      html: `<p>Hello ${safeName},</p><p>Your MIV Mission account has been created. Use the link below to verify your details and set your password. The link expires in 72 hours.</p><p><a href="${safeUrl}">Activate your account</a></p><p>If you were not expecting this, you can ignore this email.</p>`,
+    });
+  }
+
   async sendMissionaryAssignmentNotice(
     recipientEmail: string,
     recipientName: string,
