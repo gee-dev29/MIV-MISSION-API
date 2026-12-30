@@ -243,7 +243,15 @@ export class MissionariesService {
         await postingsRepository.save(currentPosting);
       }
 
+      const usersRepository = manager.getRepository(User);
+      const linkedUsers = await usersRepository.find({
+        where: { missionaryId: id },
+      });
+
       await missionariesRepository.remove(missionary);
+      if (linkedUsers.length) {
+        await usersRepository.remove(linkedUsers);
+      }
     });
   }
 
