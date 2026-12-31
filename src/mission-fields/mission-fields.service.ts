@@ -73,6 +73,14 @@ export class MissionFieldsService {
       relations: { needs: true, missionaries: { familyMembers: true } },
     });
     if (!missionField) throw new NotFoundException('Mission field not found');
+    missionField.needs = missionField.needs.filter(
+      (need) => need.verificationStatus === VerificationStatus.VERIFIED,
+    );
+    missionField.missionaries = missionField.missionaries.map((missionary) => {
+      missionary.email = '';
+      missionary.phone = '';
+      return missionary;
+    });
     return missionField;
   }
 
