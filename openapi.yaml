@@ -386,8 +386,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MissionFieldResponseDto'
-      security:
-        - bearer: []
       tags: *ref_5
     patch:
       description: PATCH /mission-fields/{id}
