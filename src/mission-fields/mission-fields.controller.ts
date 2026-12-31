@@ -39,8 +39,6 @@ export class MissionFieldsController {
     return this.missionFieldsService.findAllPublic(query);
   }
 
-  @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard)
   @Get(':id')
   @ApiOkResponse({ type: MissionFieldResponseDto })
   findOnePublic(@Param('id') id: string) {
