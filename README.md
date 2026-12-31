@@ -219,9 +219,11 @@ They update donation status and trigger the corresponding donor receipt or
 failure email. The donor-facing redirect is not the authoritative payment
 status; use the webhook-updated donation reference/status.
 
-Mission-field, need, missionary, and missionary-family read endpoints require
-a logged-in user's JWT. For example, this includes
-`GET /mission-fields`, `GET /mission-fields/:id`,
+`GET /mission-fields` and `GET /mission-fields/:id` are public and require no
+authentication; they return only verified mission fields, verified needs, and
+missionary profiles without contact details. Other mission-field, need,
+missionary, and missionary-family read endpoints require a logged-in user's
+JWT. For example, this includes
 `GET /mission-fields/:id/missionary-history`,
 `GET /mission-fields/:missionFieldId/needs`,
 `GET /mission-field-needs/:id`, `GET /missionaries`, and
