@@ -38,7 +38,7 @@ const ALLOWED_VIDEO_MIME_TYPES = [
   'video/ogg',
 ];
 
-const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
+const MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024;
 const MAX_VIDEO_SIZE_BYTES = 100 * 1024 * 1024;
 
 function createMediaFilter(allowedMimeTypes: readonly string[]) {
@@ -74,7 +74,7 @@ export class UploadsController {
         file: {
           type: 'string',
           format: 'binary',
-          description: 'Image file (JPEG, PNG, WebP, or GIF; max 5 MB).',
+          description: 'Image file (JPEG, PNG, WebP, or GIF; max 10 MB).',
         },
       },
     },
