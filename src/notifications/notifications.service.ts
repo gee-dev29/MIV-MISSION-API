@@ -449,13 +449,20 @@ export class NotificationsService {
 
   private getSmtpConfiguration(): SmtpConfiguration {
     const host = this.configService.get<string>('SMTP_HOST');
-    const from = this.configService.get<string>('MAIL_FROM');
+    const fromAddress = this.configService.get<string>('MAIL_FROM');
+    const fromName = this.configService.get<string>('MAIL_FROM_NAME');
     const username = this.configService.get<string>('SMTP_USER');
     const password = this.configService.get<string>('SMTP_PASSWORD');
 
-    if (!host || !from || Boolean(username) !== Boolean(password)) {
+    if (!host || !fromAddress || Boolean(username) !== Boolean(password)) {
       throw new ServiceUnavailableException('Email delivery is not configured');
     }
+
+    const from = fromAddress.includes('<')
+      ? fromAddress
+      : fromName
+        ? `"${fromName}" <${fromAddress}>`
+        : fromAddress;
 
     return {
       host,
