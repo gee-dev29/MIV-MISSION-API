@@ -33,9 +33,9 @@ export class MissionFieldNeedsService {
 
   async findAllForMissionFieldPublic(
     missionFieldId: string,
-    user: AuthenticatedUser,
+    user?: AuthenticatedUser,
   ): Promise<MissionFieldNeed[]> {
-    if (await this.canViewAllNeeds(missionFieldId, user)) {
+    if (user && (await this.canViewAllNeeds(missionFieldId, user))) {
       return this.findAllForMissionFieldAdmin(missionFieldId);
     }
     return this.needsRepository.find({
