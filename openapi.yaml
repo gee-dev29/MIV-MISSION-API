@@ -552,8 +552,6 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/MissionFieldNeedResponseDto'
-      security:
-        - bearer: []
       tags: &ref_6
         - mission-field-needs
   /mission-fields/{missionFieldId}/needs/admin:
@@ -1422,7 +1420,7 @@ paths:
                 file:
                   type: string
                   format: binary
-                  description: Image file (JPEG, PNG, WebP, or GIF; max 5 MB).
+                  description: Image file (JPEG, PNG, WebP, or GIF; max 10 MB).
       responses:
         '201':
           description: Image uploaded successfully to MinIO.
