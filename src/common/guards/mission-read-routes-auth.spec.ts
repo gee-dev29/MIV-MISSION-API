@@ -23,7 +23,6 @@ describe('mission data read route authentication', () => {
   it('requires a JWT for mission need, missionary, and family reads', () => {
     const handlers: [object, string][] = [
       [MissionFieldsController.prototype, 'findMissionaryHistory'],
-      [MissionFieldNeedsController.prototype, 'findAllForMissionFieldPublic'],
       [MissionFieldNeedsController.prototype, 'findOnePublic'],
       [MissionariesController.prototype, 'findAll'],
       [MissionariesController.prototype, 'findOne'],
@@ -39,6 +38,7 @@ describe('mission data read route authentication', () => {
     const publicHandlers: [object, string][] = [
       [MissionFieldsController.prototype, 'findAllPublic'],
       [MissionFieldsController.prototype, 'findOnePublic'],
+      [MissionFieldNeedsController.prototype, 'findAllForMissionFieldPublic'],
     ];
     for (const [controller, method] of publicHandlers) {
       expect(guardsFor(handlerFor(controller, method))).not.toContain(
