@@ -25,6 +25,7 @@ import { MissionFieldNeedResponseDto } from './dto/mission-field-need-response.d
 import { VerifyDto } from '../common/dto/verify.dto';
 import { RequirePermissions } from '../common/decorators/permissions.decorator';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
+import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { PermissionsGuard } from '../common/guards/permissions.guard';
 import { PermissionCode } from '../common/permissions/permission-catalog';
 import { AuthenticatedUser } from '../users/users.service';
@@ -36,13 +37,12 @@ export class MissionFieldNeedsController {
     private readonly missionFieldNeedsService: MissionFieldNeedsService,
   ) {}
 
-  @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(OptionalJwtAuthGuard)
   @Get('mission-fields/:missionFieldId/needs')
   @ApiOkResponse({ type: [MissionFieldNeedResponseDto] })
   findAllForMissionFieldPublic(
     @Param('missionFieldId') missionFieldId: string,
-    @Req() request: Request & { user: AuthenticatedUser },
+    @Req() request: Request & { user?: AuthenticatedUser },
   ) {
     return this.missionFieldNeedsService.findAllForMissionFieldPublic(
       missionFieldId,
