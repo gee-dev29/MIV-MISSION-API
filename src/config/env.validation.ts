@@ -19,6 +19,7 @@ export const envValidationSchema = Joi.object({
   FRONTEND_URL: Joi.string().uri().allow('').optional(),
 
   MAIL_FROM: Joi.string().allow('').optional(),
+  MAIL_FROM_NAME: Joi.string().allow('').optional(),
   ADMIN_EMAIL: Joi.string().allow('').optional(),
   SMTP_HOST: Joi.string().allow('').optional(),
   SMTP_PORT: Joi.number().integer().min(1).max(65535).default(587),
